@@ -1,0 +1,5 @@
+* [Kronos](home) 
+   * [Getting Started](getting-started)
+   * [Configuration](configuration)
+   * [Concepts](concepts)
+   * [Extensions](extensions)
