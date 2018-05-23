@@ -16,7 +16,7 @@ The following components are available for user implementation.
 
 ### Task Definition Reader
 
-Provides a custom source of task definitions. 
+A task definition reader is used to provide a custom source of task definitions. 
 
 Implementing a custom task definition reader is as simple as implementing [TaskDefinitionReader](../blob/master/scheduler/src/main/java/com/cognitree/kronos/executor/readers/TaskDefinitionReader.java) interface. To configure a custom task definition reader check this [link](configuration#task-definition-reader).
 
