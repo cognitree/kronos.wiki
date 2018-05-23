@@ -99,7 +99,7 @@ Additional properties might be required by the handler to execute this task. The
 
 ### Task Definition Reader
 
-The user can define custom reader to read task definitions from an external source. The user can define multiple task definition readers. The task definition readers are configured in the main configuration file `app.yaml` under `readerConfig` section. The user can also define a [custom reader](extensions).
+The user can define custom reader to read task definitions from an external source. The user can define multiple task definition readers. The task definition readers are configured in the main configuration file `app.yaml` under `readerConfig` section. The user can also define a [custom reader](extensions#task-definition-reader).
 
 | KEY           | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |---------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -123,7 +123,7 @@ readerConfig:
 
 ### Task Handler
 
-For each type of task, a handler needs to be configured to execute the task. A handler is configured in the main configuration file `app.yaml` under `handlerConfig` section. The user can also define a [custom handler](extensions).
+For each type of task, a handler needs to be configured to execute the task. A handler is configured in the main configuration file `app.yaml` under `handlerConfig` section. The user can also define a [custom handler](extensions#task-handler).
 
 | KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -149,13 +149,13 @@ handlerConfig:
     maxParallelTasks: 8
 ```
 
-In the above sample, [Shell Command Handler](../tree/master/extensions/shell-handler) is configured to handle tasks of type `shellCommand`. The user can also configure a default handler for the task type(s) that do not have a handler defined here defined as `default`.
+In the above sample, [Shell Command Handler](../tree/master/extensions/shell-handler) is configured to handle tasks of type `shellCommand`. The user can also configure a `default` handler for the task type(s) that do not have a handler defined.
 
 Note: `default` is a special keyword used to define default handler.
 
 ### Message Bus
 
-Message Bus is used by scheduler and executor to exchange messages. A message bus (Producer/ Consumer) is configured for task and task status in `app.yaml`. The user can provide a [custom implementation of message bus](extensions).
+Message Bus is used by scheduler and executor to exchange messages. A message bus (Producer/ Consumer) is configured for task and task status in `app.yaml`. The user can provide a [custom implementation of message bus](extensions#message-bus).
 
 **Producer**
 
@@ -199,7 +199,7 @@ In the above sample, an in-memory message bus is configured.
 
 ### Task Store
 
-A task store is used to store the current state of the Kronos application. A task store is configured in the main configuration file `app.yaml` file under `storeProvider` section. The user can provide a [custom implementation of task store](extensions).
+A task store is used to store the current state of the Kronos application. A task store is configured in the main configuration file `app.yaml` file under `storeProvider` section. The user can provide a [custom implementation of task store](extensions#task-store).
 
 | KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -219,7 +219,7 @@ In the above sample, a [sqlite task store](../tree/master/extensions/sqlite-stor
 
 ### Timeout Policy
 
-Define policies to apply in case of task timeout. A timeout policy is configured in the main configuration file `app.yaml` file under `timeoutPolicyConfig` section. The user can provide [implementation of timeout policy](extensions).
+Define policies to apply in case of task timeout. A timeout policy is configured in the main configuration file `app.yaml` file under `timeoutPolicyConfig` section. The user can provide [implementation of timeout policy](extensions#timeout-policy).
 
 | KEY              | DESCRIPTION                                                                   | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------|--------------|--------------|-----------|
