@@ -3,17 +3,18 @@ This section will allow the user to gather a quick understanding of Kronos throu
 ### Download and Setup
 * Ensure java version 8 or above is installed on your local machine.
 * Download a distribution of Kronos from [release page](#).
-* Untar the downloaded distribution on your local machine and change directory to kronos/examples/quick-start.
-* Start the Kronos application
+* Untar the downloaded distribution on your local machine and change directory into it.
+* rename `sample-conf` dir to `conf`.
+* Start the Kronos application.
     ```
-    $ java -cp "kronos-1.0-jar-with-dependencies.jar:lib/" com.cognitree.kronos.Application
+    $ java -cp "scheduler-1.0-jar-with-dependencies.jar:conf/:ext/*" com.cognitree.kronos.Application
     ```
 
-Once running, Kronos reads task definition from `task-definitions.yaml` file available under `lib` directory, creates tasks and schedules them for execution.
+Once running, Kronos reads task definition from `task-definitions.yaml` file available under `conf` directory, creates tasks and schedules them for execution.
 
 **task-definition.yaml**
 ```
-- name: taskOne
+- name: task one
   # task type
   type: shellCommand
   schedule: 0 0/5 * 1/1 * ? *
@@ -23,7 +24,7 @@ Once running, Kronos reads task definition from `task-definitions.yaml` file ava
     # command to execute
     cmd: echo
     # command args if any
-    args: executing task one
+    args: task one says Hello World
     # dir to used to dump the command logs
     logDir: /tmp/
 ```
@@ -35,7 +36,7 @@ In the above task definition, we have configured a shell command task to be exec
 Keep the application running and update the `task-definition.yaml` to add task `taskTwo` which depends on the existing task `taskOne`.
 
 ```
-- name: taskOne
+- name: task one
   # task type
   type: shellCommand
   schedule: 0 0/5 * 1/1 * ? *
@@ -43,26 +44,29 @@ Keep the application running and update the `task-definition.yaml` to add task `
     # set working dir before executing the command
     workingDir: /tmp/
     # command to execute
-    cmd: echo executing task one
+    cmd: echo
+    # command args if any
+    args: task one says Hello World
     # dir to used to dump the command logs
     logDir: /tmp/
 
-# task two executes free -m command and runs every 5 min.
-- name: taskTwo
+- name: task two
+  # task type
   type: shellCommand
-  schedule: 0 1/5 * 1/1 * ? *
+  schedule: 10 0/5 * 1/1 * ? *
   properties:
-    # working dir to execute the command
+    # set working dir before executing the command
     workingDir: /tmp/
     # command to execute
-    cmd: echo executing task two
+    cmd: echo
+    # command args if any
+    args: task two says Hello World
     # dir to used to dump the command logs
     logDir: /tmp/
-  # add dependency on taskOne
   dependsOn:
-    - name: taskOne
-      duration: 5m
+    - name: task one
       mode: all
+      duration: 5m
 ```
 
 Here, `taskTwo` is running a shell command similar to `taskOne` but has a dependency on `taskOne` specified in the `dependsOn` section. The `dependsOn` section will be explained in detail later, till then, leave the mode to `all` and ensure that the duration is same as the interval between successive execution of the task `taskTwo`.
