@@ -16,26 +16,26 @@ A key component of Kronos responsible for
 - resolving task dependencies
 - scheduling tasks for execution
 
-* **Task Reader Service**
+**Task Reader Service**
 A task reader service periodically retrieves task definitions from the configured readers and updates the scheduler. This service leverages Quartz to schedule the cron based task.
 
-* **Task Definition Reader**
+**Task Definition Reader**
 A pluggable task definition reader responsible for loading the task definitions from a given source.
 
-* **Task Store**
+**Task Store**
 A pluggable persistence store to maintain the runtime state of the scheduled tasks.
 
-* **Task Scheduler Service**
+**Task Scheduler Service**
 A task scheduler service resolves task dependencies and submits the tasks for execution once all dependent tasks are successful. If a task has an unmet dependency (missing dependent task or failed dependent task) then the task is marked failed.
 
 It also listens for task status updates and performs necessary actions including updating the task state in the task store and scheduling the next set of tasks ready for execution.
 
 ### Executor
 
-* **Task Execution Service**
+**Task Execution Service**
 A task execution service periodically polls for new tasks and assigns it to appropriate handler for execution. It also listens for task status update and reports them back to task scheduler service.
 
-* **Task Handler**
+**Task Handler**
 A task handler executes the task and reports task completion status. The user needs to [implement a task handler](extensions#task-handler) for each configured task type.
 
 ### Message Bus
