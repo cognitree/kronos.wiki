@@ -22,7 +22,7 @@ A task definition is composed of a set of attributes some required by the Kronos
     name of the group that the task belongs to. This is similar to a namespace and can be used to isolate tasks across workflows. This feature is useful in a multi-tenant deployment where the workflow definition is same across tenants. Defining the group name same as the tenant id or name allows the same workflow definition to be re-used across tenants avoiding the need for separate deployment of Kronos across tenants.
 
 **type**:
-    Tasks of the same type are executed by the same handler. The task type is associated with a handler as part of the [handler configuration](configuration#handler-configuration).
+    Tasks of the same type are executed by the same handler. The task type is associated with a handler as part of the [handler configuration](configuration#task-handler).
 
 **isEnabled**:
     By default enabled, can be turned off to remove the definition out of the Kronos. Note that if a task is disabled, all other tasks that depend on this task are marked failed.
