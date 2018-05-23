@@ -22,7 +22,7 @@ A task definition is composed of a set of attributes some required by the Kronos
     name of the group that the task belongs to. This is similar to a namespace and can be used to isolate tasks across workflows. This feature is useful in a multi-tenant deployment where the workflow definition is same across tenants. Defining the group name same as the tenant id or name allows the same workflow definition to be re-used across tenants avoiding the need for separate deployment of Kronos across tenants.
 
 **type**:
-    Tasks of the same type are executed by the same handler. The task type is associated to a handler as part of the [handler configuration](#).
+    Tasks of the same type are executed by the same handler. The task type is associated with a handler as part of the [handler configuration](configuration#handler-configuration).
 
 **isEnabled**:
     By default enabled, can be turned off to remove the definition out of the Kronos. Note that if a task is disabled, all other tasks that depend on this task are marked failed.
@@ -91,7 +91,7 @@ Sample task definitions where weekly aggregation task depends on daily and hourl
 
 ```
 
-Note: These YAML based task definitions are read by the [file based task reader](#) extension. The user can also define a [custom reader](#).
+Note: These YAML based task definitions are read by the [file based task reader](../tree/master/extensions/file-reader) extension.
 
 **properties**
 
@@ -99,7 +99,7 @@ Additional properties might be required by the handler to execute this task. The
 
 ### Task Definition Reader
 
-The user can define custom reader to read task definitions from an external source. The user can define multiple task definition readers. The task definition readers are configured in the main configuration file `app.yaml` under `readerConfig` section.
+The user can define custom reader to read task definitions from an external source. The user can define multiple task definition readers. The task definition readers are configured in the main configuration file `app.yaml` under `readerConfig` section. The user can also define a [custom reader](extensions).
 
 | KEY           | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |---------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -123,7 +123,7 @@ readerConfig:
 
 ### Task Handler
 
-For each type of task, a handler needs to be configured to execute the task. A handler is configured in the main configuration file `app.yaml` under `handlerConfig` section. The user can also configure a default handler for the task type(s) that do not have a handler defined.
+For each type of task, a handler needs to be configured to execute the task. A handler is configured in the main configuration file `app.yaml` under `handlerConfig` section. The user can also define a [custom handler](extensions).
 
 | KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -149,13 +149,13 @@ handlerConfig:
     maxParallelTasks: 8
 ```
 
-In the above sample, [ShellCommandHandler](#) is configured to handle tasks of type `shellCommand`.
+In the above sample, [Shell Command Handler](../tree/master/extensions/shell-handler) is configured to handle tasks of type `shellCommand`. The user can also configure a default handler for the task type(s) that do not have a handler defined here defined as `default`.
 
 Note: `default` is a special keyword used to define default handler.
 
 ### Message Bus
 
-Message Bus is used by scheduler and executor to exchange messages. Configure a wrapper for the message bus that implements [Producer](#) and [Consumer](#). A message bus (Producer/ Consumer) is configured for task and task status in `app.yaml`. The user can provide a [custom implementation of message bus](#).
+Message Bus is used by scheduler and executor to exchange messages. A message bus (Producer/ Consumer) is configured for task and task status in `app.yaml`. The user can provide a [custom implementation of message bus](extensions).
 
 **Producer**
 
@@ -199,7 +199,7 @@ In the above sample, an in-memory message bus is configured.
 
 ### Task Store
 
-A task store is used to store the current state of the Kronos application. A task store is configured in the main configuration file `app.yaml` file under `storeProvider` section. The user can provide a [custom implementation of task store](#).
+A task store is used to store the current state of the Kronos application. A task store is configured in the main configuration file `app.yaml` file under `storeProvider` section. The user can provide a [custom implementation of task store](extensions).
 
 | KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -215,11 +215,11 @@ taskStoreConfig:
     password: password
 ```
 
-In the above sample, a [sqlite task store](#) is configured.
+In the above sample, a [sqlite task store](../tree/master/extensions/sqlite-store) is configured.
 
 ### Timeout Policy
 
-Define policies to apply in case of task timeout. A timeout policy is configured in the main configuration file `app.yaml` file under `timeoutPolicyConfig` section. The user can provide [implementation of timeout policy](#).
+Define policies to apply in case of task timeout. A timeout policy is configured in the main configuration file `app.yaml` file under `timeoutPolicyConfig` section. The user can provide [implementation of timeout policy](extensions).
 
 | KEY              | DESCRIPTION                                                                   | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------|--------------|--------------|-----------|
