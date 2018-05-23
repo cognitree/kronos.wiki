@@ -210,9 +210,9 @@ A task store is used to store the current state of the Kronos application. A tas
 taskStoreConfig:
   taskStoreClass: com.cognitree.kronos.store.SQLiteTaskStore
   config:
-    connectionURL: jdbc:sqlite:tasks.db
-    username: SA
-    password: password
+    connectionURL: jdbc:sqlite:kronos.db
+    username:
+    password:
 ```
 
 In the above sample, a [sqlite task store](../tree/master/extensions/sqlite-store) is configured.
