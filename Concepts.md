@@ -86,7 +86,7 @@ According to schedule definition above, `Daily Aggregation` runs daily and `Week
 
 Here, In `Weekly Aggregation` while defining dependency on `Daily Aggregation` task, `duration` is set as `7d` and mode as `all` which implies that `Weekly Aggregation` depends on the task execution status of all the `Daily Aggregation` task that ran in the last 7 days.
 
-Available option while configuring task dependency is explained in detail [here](configuration#dependency-management).
+Available option while configuring task dependency is explained in detail [here](configuration#task-definition).
 
 ## State Transition
 
