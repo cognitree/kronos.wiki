@@ -20,10 +20,10 @@ A key component of Kronos responsible for
 A task reader service periodically retrieves task definitions from the configured readers and updates the scheduler. This service leverages Quartz to schedule the cron based task.
 
 * **Task Definition Reader**
-A pluggable task definition reader responsible for loading the task definitions from a given source. The framework provides a file-based source as part of extensions. The user can also provide a custom source of [task definition reader](#).
+A pluggable task definition reader responsible for loading the task definitions from a given source.
 
 * **Task Store**
-A pluggable persistence store to maintain the runtime state of the scheduled tasks. If none defined, the state is retained only in memory with no fault tolerance on application restart.
+A pluggable persistence store to maintain the runtime state of the scheduled tasks.
 
 * **Task Scheduler Service**
 A task scheduler service resolves task dependencies and submits the tasks for execution once all dependent tasks are successful. If a task has an unmet dependency (missing dependent task or failed dependent task) then the task is marked failed.
@@ -36,10 +36,10 @@ It also listens for task status updates and performs necessary actions including
 A task execution service periodically polls for new tasks and assigns it to appropriate handler for execution. It also listens for task status update and reports them back to task scheduler service.
 
 * **Task Handler**
-A task handler executes the task and reports task completion status. The user needs to [implement a task handler](#) for each configured task type.
+A task handler executes the task and reports task completion status. The user needs to [implement a task handler](extensions#task-handler) for each configured task type.
 
 ### Message Bus
-Task scheduler service and Task execution service are decoupled using a configurable message bus (queue) to communicate between them. This enables multiple deployment options including running them separately by using a distributed message bus like [Kafka](#) to exchange messages.
+Task scheduler service and Task execution service are decoupled using a configurable message bus (queue) to communicate between them. This enables multiple deployment options including running them separately by using a distributed message bus like Kafka to exchange messages.
 
 ## Dependency Management
 
@@ -86,7 +86,7 @@ According to schedule definition above, `Daily Aggregation` runs daily and `Week
 
 Here, In `Weekly Aggregation` while defining dependency on `Daily Aggregation` task, `duration` is set as `7d` and mode as `all` which implies that `Weekly Aggregation` depends on the task execution status of all the `Daily Aggregation` task that ran in the last 7 days.
 
-Available option while configuring task dependency is explained in detail [here](#).
+Available option while configuring task dependency is explained in detail [here](configuration#dependency-management).
 
 ## State Transition
 
