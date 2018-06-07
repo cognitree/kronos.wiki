@@ -3,6 +3,7 @@
    * [Configuration](configuration)
       * [Scheduler Configuration](configuration#scheduler-configuration)
          * [Task Definition Reader](configuration#task-definition-reader)
+         * [Task Execution Config](configuration#task-execution-config)
          * [Task Store](configuration#task-store)
          * [Timeout Policy](configuration#timeout-policy)
          * [Task Purge Interval](configuration#task-purge-interval)
