@@ -33,13 +33,13 @@ It also listens for task status updates and performs necessary actions including
 ### Executor
 
 **Task Execution Service**
-A task execution service periodically polls for new tasks and assigns it to appropriate handler for execution. It also listens for task status update and reports them back to task scheduler service.
+A task execution service periodically polls for new tasks and assigns it to appropriate handler for execution. It also reports task execution status back to the task scheduler service.
 
 **Task Handler**
-A task handler executes the task and reports task completion status. The user needs to [implement a task handler](extensions#task-handler) for each configured task type.
+A task handler executes the task. The user needs to configure a task handler for each task type.
 
-### Message Bus
-Task scheduler service and Task execution service are decoupled using a configurable message bus (queue) to communicate between them. This enables multiple deployment options including running them separately by using a distributed message bus like Kafka to exchange messages.
+### Queue
+Task scheduler service and Task execution service are decoupled using a configurable queue to communicate between them. This enables multiple deployment options including running them separately by using a distributed queue like Kafka to exchange messages.
 
 ## Dependency Management
 
@@ -86,15 +86,16 @@ According to schedule definition above, `Daily Aggregation` runs daily and `Week
 
 Here, In `Weekly Aggregation` while defining dependency on `Daily Aggregation` task, `duration` is set as `7d` and mode as `all` which implies that `Weekly Aggregation` depends on the task execution status of all the `Daily Aggregation` task that ran in the last 7 days.
 
-Available option while configuring task dependency is explained in detail [here](configuration#task-definition).
+Available options while configuring task dependency is explained in detail [here](task-definition).
 
 ## State Transition
 
 A scheduled task in Kronos goes through a series of state transition while it is being executed.
 
 * **CREATED**: An instance of the task is created from task definition.
-* **WAITING**: Task is ready to be queued for execution.
-* **SUBMITTED**: Task is queued for execution.
-* **RUNNING**: Task is submitted by the executor to a handler for execution.
+* **WAITING**: Task is ready to be scheduled for execution if task dependency is met.
+* **SCHEDULED**: Task is scheduled for execution.
+* **SUBMITTED**: Task is submitted by the executor to a handler for execution.
+* **RUNNING**: Taks is being executed by a handler.
 * **SUCCESSFUL**: Task is executed successfully.
 * **FAILED**: Task failed to resolve its dependencies or execution failed.

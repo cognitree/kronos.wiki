@@ -5,8 +5,8 @@ Kronos enables custom implementations of its pluggable components. There are few
     - [File Reader](../tree/master/extensions/file-reader)
 * Task Handler
     - [Shell Command Handler](../tree/master/extensions/shell-handler)
-* Message Bus
-    - [Kafka Message Bus](../tree/master/extensions/kafka-message-bus)
+* Queue
+    - [Kafka Queue](../tree/master/extensions/kafka-queue)
 * Task Store
     - [SQLite Task store](../tree/master/extensions/sqlite-store)
 
@@ -26,11 +26,11 @@ A handler is used to execute the submitted task.
 
 A custom handler needs to implement the [TaskHandler](../blob/master/scheduler/src/main/java/com/cognitree/kronos/executor/handlers/TaskHandler.java) interface. To configure the handler refer [link](configuration#task-handler).
 
-### Message Bus
+### Queue
 
-A message bus is used to exchange message between the scheduler and executor.
+A queue is used to exchange message between the scheduler and executor.
 
-Custom message bus needs to implement two interfaces - [Producer.java](../blob/master/scheduler/src/main/java/com/cognitree/kronos/queue/producer/Producer.java) and [Consumer.java](../blob/master/scheduler/src/main/java/com/cognitree/kronos/queue/consumer/Consumer.java) for both task and task status queue. To configure a custom message bus refer [link](configuration#message-bus).
+Custom queue needs to implement two interfaces - [Producer.java](../blob/master/scheduler/src/main/java/com/cognitree/kronos/queue/producer/Producer.java) and [Consumer.java](../blob/master/scheduler/src/main/java/com/cognitree/kronos/queue/consumer/Consumer.java) used by kronos to produce and consume messages. To configure a custom queue refer [link](configuration#queue).
 
 ### Task Store
 
@@ -40,6 +40,6 @@ A custom task store needs to implement the [TaskStore](../blob/master/scheduler/
 
 ### Timeout Policy
 
-Policies can be defined to apply to the task in case of timeout.
+Policies can be defined to apply in case a task times out.
 
 A timeout policy needs to implement the [TimeoutPolicy](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/policies/TimeoutPolicy.java) interface. To configure a timeout policy refer [link](configuration#timeout-policy).

@@ -3,11 +3,10 @@ This section will allow the user to gather a quick understanding of Kronos throu
 ### Download and Setup
 * Ensure java version 8 or above is installed on your local machine.
 * Download a distribution of Kronos from [release page](../releases/download/v1.0/kronos.zip).
-* Unzip the downloaded distribution (kronos.zip) on your local machine and change directory into it.
-* rename `sample-conf` dir to `conf`.
+* Unzip the downloaded distribution (kronos-1.0.zip) on your local machine and change directory into it.
 * Start the Kronos application.
     ```
-    $ java -cp "scheduler-1.0-jar-with-dependencies.jar:conf/:ext/*" com.cognitree.kronos.Application
+    $ java -cp "conf/:jars/*" com.cognitree.kronos.Application
     ```
 
 Once running, Kronos reads task definition from `task-definitions.yaml` file available under `conf` directory, creates tasks and schedules them for execution.
