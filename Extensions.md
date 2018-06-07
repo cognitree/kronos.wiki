@@ -24,13 +24,13 @@ A custom task definition reader needs to implement the [TaskDefinitionReader](..
 
 A handler is used to execute the submitted task.
 
-A custom handler needs to implement the [TaskHandler](../blob/master/scheduler/src/main/java/com/cognitree/kronos/executor/handlers/TaskHandler.java) interface. To configure the handler refer [link](configuration#task-handler).
+A custom handler needs to implement the [TaskHandler](../blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/TaskHandler.java) interface. To configure the handler refer [link](configuration#task-handler).
 
 ### Queue
 
 A queue is used to exchange message between the scheduler and executor.
 
-Custom queue needs to implement two interfaces - [Producer.java](../blob/master/scheduler/src/main/java/com/cognitree/kronos/queue/producer/Producer.java) and [Consumer.java](../blob/master/scheduler/src/main/java/com/cognitree/kronos/queue/consumer/Consumer.java) used by kronos to produce and consume messages. To configure a custom queue refer [link](configuration#queue).
+Custom queue needs to implement two interfaces - [Producer.java](../blob/master/common/src/main/java/com/cognitree/kronos/queue/producer/Producer.java) and [Consumer.java](../blob/master/common/src/main/java/com/cognitree/kronos/queue/consumer/Consumer.java) used by kronos to produce and consume messages. To configure a custom queue refer [link](configuration#queue).
 
 ### Task Store
 
