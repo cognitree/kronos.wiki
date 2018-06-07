@@ -30,6 +30,27 @@ taskReaderConfig:
 
 In the above sample, a [file reader](../tree/master/extensions/file-reader) is configured.
 
+### Task Execution Config
+
+A set of configuration required by scheduler per task type, defines max execution time and policy to apply on task in case of timeout.
+
+| KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
+|------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|
+| maxExecutionTime | max allowed time for the task to finish execution if not explicitly specified by task           | string       | 1d           | no        |
+| timeoutPolicy    | policy to apply in case of timeout if not explicitly specified by task                          | string       | None         | no        |
+
+```
+taskExecutionConfig:
+  # task type
+  shellCommand:
+    # max execution time per task
+    maxExecutionTime: 10m
+    # policy to apply on task in case of timeout
+    timeoutPolicy: notifyOnTimeout
+```
+
+In the above sample, max exection time is set to `10m` and a `notifyOnTimeout` policy is configured for task type `shellCommand`. The above configuration is applied on all task of type `shellCommand` if not explicitly configured at a task level. Check out [Task Definition](task-definition) section for more details. 
+
 ### Task Store
 
 A task store is used to store the current state of the Kronos application. A task store is configured in the `scheduler.yaml` file under `storeProvider` section. The user can provide a [custom implementation of task store](extensions#task-store).
@@ -102,8 +123,6 @@ For each type of task, a handler needs to be configured to execute the task. A h
 |------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|
 | handlerClass     | fully qualified class name of the TaskHandler implementation                                    | string       | None         | yes       |
 | config           | additional configuration required by the handler during instantiation                           | objectnode   | None         | no        |
-| maxExecutionTime | max allowed time for the task to finish execution if not explicitly specified by task           | string       | 1d           | no        |
-| timeoutPolicy    | policy to apply in case of timeout if not explicitly specified by task                          | string       | None         | no        |
 | maxParallelTasks | max number of tasks allowed to be executed in parallel                                          | string       | max cores/2  | no        |
 
 ```
@@ -113,9 +132,8 @@ taskHandlerConfig:
   shellCommand:
     # handler implementation used to handle task of type shellCommand
     handlerClass: com.cognitree.kronos.executor.handlers.ShellCommandHandler
-    # max execution time per task
-    maxExecutionTime: 10m
     # max parallel tasks handler is allowed to execute at any point of time
+    maxParallelTasks: 4
 ```
 
 In the above sample, [Shell Command Handler](../tree/master/extensions/shell-handler) is configured to handle tasks of type `shellCommand`.
