@@ -18,7 +18,7 @@ The following components are available for user implementation.
 
 A task definition reader is used to read task definitions from a custom source. 
 
-A custom task definition reader needs to implement the [TaskDefinitionReader](../blob/master/scheduler/src/main/java/com/cognitree/kronos/executor/readers/TaskDefinitionReader.java) interface. To configure the reader refer [link](configuration#task-definition-reader).
+A custom task definition reader needs to implement the [TaskDefinitionReader](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/readers/TaskDefinitionReader.java) interface. To configure the reader refer [link](configuration#task-definition-reader).
 
 ### Task Handler
 
@@ -36,7 +36,7 @@ Custom queue needs to implement two interfaces - [Producer.java](../blob/master/
 
 A task store is used to persist the current state of the tasks.
 
-A custom task store needs to implement the [TaskStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/store/TaskStore.java) interface. To configure a custom task store refer [link](configuration#task-store).
+A custom task store needs to implement the [TaskStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskStore.java) interface. To configure a custom task store refer [link](configuration#task-store).
 
 ### Timeout Policy
 
