@@ -6,7 +6,7 @@ Scheduler configuration is defined in `scheduler.yaml` file and is picked by the
 
 ### Task Definition Reader
 
-The user can define custom reader to read task definitions from an external source. The user can define multiple task definition readers. The task definition readers are configured in the `scheduler.yaml` file under `taskReaderConfig` section. The user can also define a [custom reader](extensions#task-definition-reader).
+The task definition readers are configured in the `scheduler.yaml` file under `taskReaderConfig` section to read task definitions from a custom source. The user can also implement and configure a [custom reader](extensions#task-definition-reader).
 
 | KEY           | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |---------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -32,7 +32,7 @@ In the above sample, a [file reader](../tree/master/extensions/file-reader) is c
 
 ### Task Execution Config
 
-A set of configuration required by scheduler per task type, defines max execution time and policy to apply on task in case of timeout.
+The set of configuration required by scheduler per task type, defines default max execution time and policy to apply on task in case of timeout. The task execution config is configured in the `scheduler.yaml` file under `taskExecutionConfig` section.
 
 | KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -49,11 +49,11 @@ taskExecutionConfig:
     timeoutPolicy: notifyOnTimeout
 ```
 
-In the above sample, max exection time is set to `10m` and a `notifyOnTimeout` policy is configured for task type `shellCommand`. The above configuration is applied on all task of type `shellCommand` if not explicitly configured at a task level. Check out [Task Definition](task-definition) section for more details. 
+In the above sample, for task type `shellCommand` max exection time is set to `10m` and a `notifyOnTimeout` policy is configured . The above configuration is applied on all task of type `shellCommand` if not explicitly configured at a task level. Check out [Task Definition](task-definition) section for more details. 
 
 ### Task Store
 
-A task store is used to store the current state of the Kronos application. A task store is configured in the `scheduler.yaml` file under `storeProvider` section. The user can provide a [custom implementation of task store](extensions#task-store).
+A task store is configured in the `scheduler.yaml` file under `storeProvider` section and is used to store the current state of the scheduler. The user can also provide a [custom implementation of task store](extensions#task-store).
 
 | KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -73,7 +73,7 @@ In the above sample, a [sqlite task store](../tree/master/extensions/sqlite-stor
 
 ### Timeout Policy
 
-Define policies to apply in case of task timeout. A timeout policy is configured in the `scheduler.yaml` file under `timeoutPolicyConfig` section. The user can provide [implementation of timeout policy](extensions#timeout-policy).
+Define policies to apply in case of task timeout. A timeout policy is configured in the `scheduler.yaml` file under `timeoutPolicyConfig` section. The user can also provide [custom implementation of timeout policy](extensions#timeout-policy).
 
 | KEY              | DESCRIPTION                                                                   | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------|--------------|--------------|-----------|
@@ -117,7 +117,7 @@ Executor configuration is defined in `executor.yaml` file and is picked by the K
 
 ### Task Handler
 
-For each type of task, a handler needs to be configured to execute the task. A handler is configured in the `executor.yaml` file under `handlerConfig` section. The user can also define a [custom handler](extensions#task-handler).
+For each type of task, a handler needs to be configured to execute the task. A handler is configured in the `executor.yaml` file under `handlerConfig` section. The user can also implement and configure a [custom task handler](extensions#task-handler) to handle tasks.
 
 | KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|

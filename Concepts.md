@@ -96,6 +96,6 @@ A scheduled task in Kronos goes through a series of state transition while it is
 * **WAITING**: Task is ready to be scheduled for execution if task dependency is met.
 * **SCHEDULED**: Task is scheduled for execution.
 * **SUBMITTED**: Task is submitted by the executor to a handler for execution.
-* **RUNNING**: Taks is being executed by a handler.
+* **RUNNING**: Task is being executed by a handler.
 * **SUCCESSFUL**: Task is executed successfully.
 * **FAILED**: Task failed to resolve its dependencies or execution failed.
