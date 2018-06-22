@@ -16,8 +16,9 @@ The architecture is flexible and extensible with each component of the Scheduler
 
 ## Why Kronos
 
-* **Dynamic**: Define/ modify workflow and task dependencies at runtime.
+* **Dependency Management**: Define/manage dependency among tasks.
+* **Dynamic**: Define/modify workflow and task dependencies at runtime.
 * **Extensible**: Define custom source of tasks, task handlers and the persistence store.
 * **Policy Driven**: Define custom policies to handle timeouts.
-* **Fault Tolerant**: Pluggable to handle system/ process faults.
+* **Fault Tolerant**: Handle system/process faults.
 * **Flexible**: Multiple deployment options. Can be embedded or deployed in standalone or distributed mode.
