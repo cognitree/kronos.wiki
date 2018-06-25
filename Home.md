@@ -2,7 +2,7 @@ Increasing need for insights from vast data sources has given rise to data-drive
 
 A data workflow is a set of inter-dependent data-driven tasks. Simple solutions use `cron` based approach which works well for simple workflows with few or no task dependencies. However, `cron` fails if there are complex dependencies between tasks.
 
-At Cognitree, we develop large data workflows for our customers to gather data insights. We built an effective scheduling tool **Kronos** for our data pipelines which adds more features on top of `cron`.
+At Cognitree, we build and execute complex data workflows for our customers to gather data insights. We built an effective scheduling tool **Kronos** for our data pipelines which adds more features on top of `cron`.
 
 ## What is Kronos
 
@@ -10,7 +10,7 @@ Kronos is a java based replacement for `cron` to build, run and monitor complex 
 
 Examples of data pipelines include batch jobs, chaining multiple tasks, machine learning job etc.
 
-Kronos can be compared with [Oozie](http://oozie.apache.org/) and [Azkaban](https://azkaban.github.io/). The major difference is they are built specifically for Hadoop workflows whereas Kronos can run any workflow including big data pipelines.
+Kronos can be compared with [Oozie](http://oozie.apache.org/) and [Azkaban](https://azkaban.github.io/), which are targetted specifically for Hadoop workflows while Kronos is flexible and can run any workflow including big data pipelines.
 
 The architecture is flexible and extensible with each component of the Scheduler Framework designed to be pluggable.
 
@@ -21,4 +21,4 @@ The architecture is flexible and extensible with each component of the Scheduler
 * **Extensible**: Define custom source of tasks, task handlers and the persistence store.
 * **Policy Driven**: Define custom policies to handle timeouts.
 * **Fault Tolerant**: Handle system/process faults.
-* **Flexible**: Multiple deployment options. Can be embedded or deployed in standalone or distributed mode.
+* **Flexible deployment model**: Embed as a library or deploy in standalone or distributed mode.
