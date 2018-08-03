@@ -12,13 +12,13 @@ Examples of data pipelines include batch jobs, chaining multiple tasks, machine 
 
 Kronos can be compared with [Oozie](http://oozie.apache.org/) and [Azkaban](https://azkaban.github.io/), which are targetted specifically for Hadoop workflows while Kronos is flexible and can run any workflow including big data pipelines.
 
-The architecture is flexible and extensible with each component of the Scheduler Framework designed to be pluggable.
+The architecture is flexible and extensible with each component of the Kronos designed to be pluggable.
 
 ## Why Kronos
 
-* **Dependency Management**: Define/manage dependency among tasks.
+* **Dependency Management**: Define/manage dependency among tasks in a workflow.
 * **Dynamic**: Define/modify workflow and task dependencies at runtime.
-* **Extensible**: Define custom source of tasks, task handlers and the persistence store.
+* **Extensible**: Define custom task handlers and the persistence store.
 * **Policy Driven**: Define custom policies to handle timeouts.
 * **Fault Tolerant**: Handle system/process faults.
 * **Flexible deployment model**: Embed as a library or deploy in standalone or distributed mode.

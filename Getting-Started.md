@@ -1,77 +1,51 @@
-This section will allow the user to gather a quick understanding of Kronos through a working example. In this example, we will schedule a task which writes to a file on a regular interval. Later, we will update the task with dependencies and schedule it.
+## Getting started with the standalone Kronos web application
+The standalone Kronos web application is the simplest to get started with. It runs both the scheduler and executor as part of the same process and uses an in-memory queue to exchange messages.
 
-### Download and Setup
+### Prerequisite
 * Ensure java version 8 or above is installed on your local machine.
+* SQLite3 database
+
+Follow these steps to get started
+
 * Download a distribution of Kronos from [release page](../releases).
 * Unzip the downloaded distribution on your local machine and change directory into it.
 * Start the Kronos application.
+
     ```
-    $ java -cp "conf/:jars/*" com.cognitree.kronos.Application
+    $ ./sbin/kronos.sh start
+    ```
+* Stopping Kronos application
+
+    ```
+    $ ./sbin/kronos.sh stop
     ```
 
-Once running, Kronos reads task definition from `task-definitions.yaml` file available under `conf` directory, creates tasks and schedules them for execution.
+The standalone web app distribution of Kronos contains the following directories.
 
-**task-definition.yaml**
+| FOLDER    | DESCRIPTION                                                       |
+|-----------|-------------------------------------------------------------------|
+| sbin      | script to start/ stop kronos web application                      |
+| conf      | configuration files for kronos web application                    |
+| jars      | jars dependencies for kronos and kronos extensions                |
+| webapp    | the web files for kronos web server                               |
+
+In the conf directory there will be these files:
+
+* scheduler.yaml - Used by scheduler to configure itself. ([Read more](configuration#scheduler-configuration))
+* executor.yaml - Used by executor to configure itself. ([Read more](configuration#executor-configuration))
+* queue.yaml - Used to configure the messaging queue used by scheduler and executor. ([Read more](configuration#queue-configuration))
+* log4j.properties - Used to configure log4j for logging.
+
+The following properties in `env.sh` located under `sbin` directory is used to configure Kronos web server.
 ```
-- name: task one
-  # task type
-  type: shellCommand
-  schedule: 0 0/5 * 1/1 * ? *
-  properties:
-    # set working dir before executing the command
-    workingDir: /tmp/
-    # command to execute
-    cmd: echo
-    # command args if any
-    args: task one says Hello World
-    # dir to used to dump the command logs
-    logDir: /tmp/
-```
-
-In the above task definition, we have configured a shell command task to be executed every 5 min. The output of the shell command is written into a file that starts with `taskOne` and is available at `/tmp` dir. The output file location is specified as `logDir` in the above definition.
-
-**Add a dependent task dynamically**
-
-Keep the application running and update the `task-definition.yaml` to add task `taskTwo` which depends on the existing task `taskOne`.
-
-```
-- name: task one
-  # task type
-  type: shellCommand
-  schedule: 0 0/5 * 1/1 * ? *
-  properties:
-    # set working dir before executing the command
-    workingDir: /tmp/
-    # command to execute
-    cmd: echo
-    # command args if any
-    args: task one says Hello World
-    # dir to used to dump the command logs
-    logDir: /tmp/
-
-- name: task two
-  # task type
-  type: shellCommand
-  schedule: 10 0/5 * 1/1 * ? *
-  properties:
-    # set working dir before executing the command
-    workingDir: /tmp/
-    # command to execute
-    cmd: echo
-    # command args if any
-    args: task two says Hello World
-    # dir to used to dump the command logs
-    logDir: /tmp/
-  dependsOn:
-    - name: task one
-      mode: all
-      duration: 5m
+export HOST="localhost"
+export PORT=8080
+export HEAP_OPTS="-Xmx128m -Xms128m"
 ```
 
-Here, `taskTwo` is running a shell command similar to `taskOne` but has a dependency on `taskOne` specified in the `dependsOn` section. The `dependsOn` section will be explained in detail later, till then, leave the mode to `all` and ensure that the duration is same as the interval between successive execution of the task `taskTwo`.
+Start the Kronos application and test if the application is running by accessing the web server through a browser.
+```
+http://localhost:8080/
+```
 
-Once the changes are saved, wait for Kronos to detect the changes in `task-definitions.yaml` file. Kronos updates the task definition every one min and once updated notice that `taskTwo` is executed after its dependant task `taskOne`'s execution. The output of the `taskTwo` shell command is also written into a file that starts with `taskTwo` and is available at `/tmp` dir. The output file location is specified as `logDir` in the above definition. Also, note that there is another file(s) that starts with `taskOne` which has the output of the dependent task.
-
-Note: Any changes in `task-definitions.yaml` will be picked up by Kronos after a min.
-
-This concludes the quick introduction to Kronos.
+This concludes setting up standalone Kronos web application.

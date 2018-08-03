@@ -1,68 +1,79 @@
 This section explains Kronos configuration.
 
 ## Scheduler Configuration
+Scheduler configuration is defined in `scheduler.yaml` file and is picked by the Kronos from classpath to initialize and start the scheduler.
 
-Scheduler configuration is defined in `scheduler.yaml` file and is picked by the Kronos from classpath to initialize and start the scheduler. 
+### Store
+A pluggable persistence store to maintain the state of the system.
 
-### Task Definition Reader
+### Workflow Definition Store
+A workflow definition store is configured in the `scheduler.yaml` file under `workflowDefinitionStoreConfig` section and is used to store workflow definitions. The user can also provide a [custom implementation of workflow definition store](extensions#store).
 
-The task definition readers are configured in the `scheduler.yaml` file under `taskReaderConfig` section to read task definitions from a custom source. The user can also implement and configure a [custom reader](extensions#task-definition-reader).
-
-| KEY           | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
-|---------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
-| readerClass   | fully qualified class name of the TaskDefinitionReader implementation     | string       | None         | yes       |
-| schedule      | A cron schedule to refresh the task definitions from the source           | string       | None         | yes       |
-| config        | additional configuration required by the reader during instantiation      | objectnode   | None         | no        |
-
-Sample configuration
-```
-taskReaderConfig:
-  # name to be assigned to the reader
-  filereader:
-    # fully qualified classname of the TaskDefinitionReader.java implementation
-    readerClass: com.cognitree.kronos.scheduler.readers.FileTaskDefinitionReader
-    # additional configuration
-    config:
-      source: task-definitions.yaml
-    # interval in cron to look for changes in the task definition file
-    schedule: 0 0/1 * 1/1 * ? *
-```
-
-In the above sample, a [file reader](../tree/master/extensions/file-reader) is configured.
-
-### Task Execution Config
-
-The set of configuration required by scheduler per task type, defines default max execution time and policy to apply on task in case of timeout. The task execution config is configured in the `scheduler.yaml` file under `taskExecutionConfig` section.
-
-| KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
-|------------------|-------------------------------------------------------------------------------------------------|--------------|--------------|-----------|
-| maxExecutionTime | max allowed time for the task to finish execution if not explicitly specified by task           | string       | 1d           | no        |
-| timeoutPolicy    | policy to apply in case of timeout if not explicitly specified by task                          | string       | None         | no        |
+| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| taskStoreClass   | fully qualified class name of the WorkflowDefinitionStore implementation  | string       | None         | yes       |
+| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
 
 ```
-taskExecutionConfig:
-  # task type
-  shellCommand:
-    # max execution time per task
-    maxExecutionTime: 10m
-    # policy to apply on task in case of timeout
-    timeoutPolicy: notifyOnTimeout
+workflowDefinitionStoreConfig:
+  storeClass: com.cognitree.kronos.store.SQLiteWorkflowDefinitionStore
+  config:
+    connectionURL: jdbc:sqlite:kronos.db
+    username:
+    password:
 ```
 
-In the above sample, for task type `shellCommand` max exection time is set to `10m` and a `notifyOnTimeout` policy is configured . The above configuration is applied on all task of type `shellCommand` if not explicitly configured at a task level. Check out [Task Definition](task-definition) section for more details. 
+In the above sample, a [sqlite workflow definition store](../tree/master/extensions/sqlite-store) is configured.
 
-### Task Store
+#### Task Definition Store
+A task definition store is configured in the `scheduler.yaml` file under `taskDefinitionStoreConfig` section and is used to store task definitions. The user can also provide a [custom implementation of task definition store](extensions#store).
 
-A task store is configured in the `scheduler.yaml` file under `storeProvider` section and is used to store the current state of the scheduler. The user can also provide a [custom implementation of task store](extensions#task-store).
+| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| taskStoreClass   | fully qualified class name of the TaskDefinitionStore implementation      | string       | None         | yes       |
+| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+
+```
+taskDefinitionStoreConfig:
+  storeClass: com.cognitree.kronos.store.SQLiteTaskDefinitionStore
+  config:
+    connectionURL: jdbc:sqlite:kronos.db
+    username:
+    password:
+```
+
+In the above sample, a [sqlite task definition store](../tree/master/extensions/sqlite-store) is configured.
+
+#### Workflow Store
+A workflow store is configured in the `scheduler.yaml` file under `taskStoreConfig` section and is used to store the scheduled instances of the workflow. The user can also provide a [custom implementation of workflow store](extensions#store).
+
+| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| taskStoreClass   | fully qualified class name of the WorkflowStore implementation            | string       | None         | yes       |
+| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+
+```
+workflowStoreConfig:
+  storeClass: com.cognitree.kronos.store.SQLiteWorkflowStore
+  config:
+    connectionURL: jdbc:sqlite:kronos.db
+    username:
+    password:
+```
+
+In the above sample, a [sqlite workflow store](../tree/master/extensions/sqlite-store) is configured.
+
+#### Task Store
+A task store is configured in the `scheduler.yaml` file under `taskStoreConfig` section and is used to store the current state of the scheduler. The user can also provide a [custom implementation of task store](extensions#store).
 
 | KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
 |------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
 | taskStoreClass   | fully qualified class name of the TaskStore implementation                | string       | None         | yes       |
-| config           | additional configuration required by the task store during instantiation  | objectnode   | None         | no        |
+| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
 
 ```
 taskStoreConfig:
-  taskStoreClass: com.cognitree.kronos.store.SQLiteTaskStore
+  storeClass: com.cognitree.kronos.store.SQLiteTaskStore
   config:
     connectionURL: jdbc:sqlite:kronos.db
     username:
@@ -72,7 +83,6 @@ taskStoreConfig:
 In the above sample, a [sqlite task store](../tree/master/extensions/sqlite-store) is configured.
 
 ### Timeout Policy
-
 Define policies to apply in case of task timeout. A timeout policy is configured in the `scheduler.yaml` file under `timeoutPolicyConfig` section. The user can also provide [custom implementation of timeout policy](extensions#timeout-policy).
 
 | KEY              | DESCRIPTION                                                                   | TYPE         | DEFAULT      | MANDATORY |
@@ -95,10 +105,9 @@ timeoutPolicyConfig:
       recipient.email:
 ```
 
-In the above sample, `notifyOnTimeout` is the policy identifier that is to be used while defining the task definition and/or task handler as the timeout policy.
+In the above sample, `notifyOnTimeout` is the policy identifier that is to be used while configuring the timeout policy in the workflow task.
 
 ### Task Purge Interval
-
 Periodically, tasks older than the specified interval and status in one of the final state are purged from memory. The task purge interval is configured in the `scheduler.yaml` file under `taskPurgeInterval` section.
 
 | KEY               | DESCRIPTION                     | TYPE         | DEFAULT      | MANDATORY |
@@ -111,12 +120,10 @@ taskPurgeInterval: 6h
 
 In the above sample, the task purge interval period is configured as 6 hours.
 
-## Executor
-
+## Executor Configuration
 Executor configuration is defined in `executor.yaml` file and is picked by the Kronos from classpath to initialize and start the executor. 
 
 ### Task Handler
-
 For each type of task, a handler needs to be configured to execute the task. A handler is configured in the `executor.yaml` file under `handlerConfig` section. The user can also implement and configure a [custom task handler](extensions#task-handler) to handle tasks.
 
 | KEY              | DESCRIPTION                                                                                     | TYPE         | DEFAULT      | MANDATORY |
@@ -128,19 +135,18 @@ For each type of task, a handler needs to be configured to execute the task. A h
 ```
 # configure task handlers
 taskHandlerConfig:
-  # type of task to be handled by handler
+  # type of task to be handled by the handler
   shellCommand:
-    # handler implementation used to handle task of type shellCommand
+    # handler implementation used to handle the task of type shellCommand
     handlerClass: com.cognitree.kronos.executor.handlers.ShellCommandHandler
-    # max parallel tasks handler is allowed to execute at any point of time
+    # max parallel tasks handler is allowed to execute at any point in time
     maxParallelTasks: 4
 ```
 
 In the above sample, [Shell Command Handler](../tree/master/extensions/shell-handler) is configured to handle tasks of type `shellCommand`.
 
-## Queue
-
-Queue is used by the scheduler and executor to exchange messages. A producer and a consumer for the queue is to be configured in `queue.yaml`. The user can provide a [custom implementation of queue](extensions#queue).
+## Queue Configuration
+The queue is used by the scheduler and executor to exchange messages. A producer and a consumer for the queue is to be configured in `queue.yaml`. The user can provide a [custom implementation of queue](extensions#queue).
 
 **Producer**
 
@@ -148,7 +154,6 @@ Queue is used by the scheduler and executor to exchange messages. A producer and
 |------------------|-------------------------------------------------------------------------|--------------|--------------|-----------|
 | producerClass    | fully qualified class name of the Producer implementation               | string       | None         | yes       |
 | config           | additional configuration required by the producer during instantiation  | objectnode   | None         | no        |
-
 
 **Consumer**
 
