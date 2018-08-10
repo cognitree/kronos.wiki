@@ -4,6 +4,7 @@ Kronos enables custom implementations of its pluggable components. There are few
 
 * Task Handler
     - [Shell Command Handler](../tree/master/extensions/shell-handler)
+    - [Spark Handler](../tree/master/extensions/spark-handler)
 * Queue
     - [Kafka Queue](../tree/master/extensions/kafka-queue)
 * Store
