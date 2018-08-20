@@ -22,3 +22,5 @@ The architecture is flexible and extensible with each component of the Kronos de
 * **Policy Driven**: Define custom policies to handle timeouts.
 * **Fault Tolerant**: Handle system/process faults.
 * **Flexible deployment model**: Embed as a library or deploy in standalone or distributed mode.
+
+What next? Head on to [overview section](overview) to understand more about Kronos.

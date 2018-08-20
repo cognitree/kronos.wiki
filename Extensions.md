@@ -17,7 +17,7 @@ The following components are available for user implementation.
 
 ### Task Handler
 
-A handler is used to execute the submitted task.
+A handler is used to execute the submitted task. At runtime a singleton instance of handler is created per executor and is used to execute the submitted tasks.
 
 A custom handler needs to implement the [TaskHandler](../blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/TaskHandler.java) interface. To configure the handler refer [link](configuration#task-handler).
 
@@ -31,7 +31,14 @@ Custom queue needs to implement two interfaces - [Producer.java](../blob/master/
 
 A store is used to persist the current state of Kronos.
 
-A custom store needs to implement the [WorkflowDefinitionStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowDefinitionStore.java), [TaskDefinitionStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskDefinitionStore.java), [WorkflowStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowStore.java), [TaskStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskStore.java) interface. To configure a custom store refer [link](configuration#store).
+A custom store needs to implement :
+
+* [WorkflowDefinitionStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowDefinitionStore.java)
+* [TaskDefinitionStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskDefinitionStore.java)
+* [WorkflowStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowStore.java)
+* [TaskStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskStore.java) interface.
+
+To configure a custom store refer [link](configuration#store).
 
 ### Timeout Policy
 

@@ -9,6 +9,8 @@
 ### Upcoming Features
 
 * Dashboard to view workflow execution flow
-* Failure policy
+* Ability to pass metadata between tasks
+* Separate log files per workflow (and task)
+* Failure/ Retry policy
 
 Please forward your comments and feature requests to oss@cognitree.com

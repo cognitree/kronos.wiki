@@ -1,45 +1,33 @@
-Kronos was implemented at Cognitree to run and manage analytics workflows.
+Kronos was implemented at Cognitree to run and manage recurring big data workflows.
 
-**Workflow**: A workflow is a sequence of tasks necessary to complete a job on a regular basis. Tasks can be dependant on other tasks. The tasks in a workflow can be a simple Java job, Spark job, Shell job, Python job etc...
+**Workflow**: A workflow is a set of tasks that needs to be run periodically. These tasks can be dependent on each other.
+
+Use Kronos to execute a set of ordered tasks periodically at the specified time interval. Kronos execute these tasks over an array of executors while following the specified dependencies. The ability to plug in custom handler allows you to execute any type of task.
+
+Kronos does not deal with data i.e. tasks do not move data from one to another though they can exchange metadata.
 
 Kronos is a Java framework that can run as a servlet-container or can be embedded into existing code base as a library.
 
 Kronos consists of three key components:
 
-* Scheduler
-* Executor
-* Messaging Queue
-
 ![](https://github.com/cognitree/kronos/blob/master/images/kronos.png)
 
-## Scheduler
-A key component of Kronos responsible for
-- resolving workflow definition
-- scheduling tasks defined in workflow for execution
+* **Scheduler**: fires up the task instances that are ready to run.
+* **Executor**: execute the tasks submitted by the scheduler.
+* **Messaging Queue**: communication channel between scheduler and executor.
 
-**Workflow Scheduler Service**
+## Getting Started
 
-A workflow scheduler service validates the workflow definition and submits the tasks within a workflow for scheduling to task scheduler service.
+Please visit this [guide](getting-started#setting-up-standalone-kronos) to setup a standalone web server to try out Kronos. For a more serious production ready setup running in a distributed mode check this [guide](getting-started#setting-up-distributed-kronos).
 
-**Task Scheduler Service**
+## Running a Sample Workflow
 
-A task scheduler service submits the tasks for execution once all dependent tasks are successfully executed. If a task has an unmet dependency (missing dependent task or failed dependent task) then the task is marked failed.
+Please visit this [guide](running-the-example) to get a quick overview of scheduling a workflow with Kronos.
 
-It also listens for task status updates and performs necessary actions including updating the task state in the store and scheduling the next set of tasks ready for execution.
+## Concept
 
-**Store**
+Please visit this [guide](concepts) to understand the concept of a workflow in Kronos.
 
-A pluggable persistence store to maintain the overall state of the system.
+## Extensibility
 
-## Executor
-
-**Task Execution Service**
-
-A task execution service periodically polls for new tasks and assigns it to the appropriate handler for execution. It also reports task execution status back to the task scheduler service.
-
-**Task Handler**
-
-A task handler executes the task. The user needs to configure a task handler for each task type.
-
-## Queue
-Task scheduler service and Task execution service are decoupled using a configurable queue to communicate between them. This enables multiple deployment options including running them separately by using a distributed queue like Kafka to exchange messages.
+Each component of Kronos is extensible from task handler to persistence store to messaging queue. Although Kronos comes with pre built extensions for each of the pluggable component, one can easily plug in a custom implementation. Please visit this [extension guide](extensions) to get an idea about existing extensions and how to write one.

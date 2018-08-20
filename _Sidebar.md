@@ -1,6 +1,8 @@
 * [Kronos](home)
    * [Overview](overview)
    * [Getting Started](getting-started)
+   * [Concepts](concepts)
+   * [Running the example](running-the-example)
    * [Configuration](configuration)
       * [Scheduler Configuration](configuration#scheduler-configuration)
          * [Store](configuration#store)
