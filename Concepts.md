@@ -20,7 +20,7 @@ Each task is defined independently of the workflow to enable reuse called as tas
 
 **Workflow Task**: A workflow task is an extension of task definition containing execution properties like the policy to apply in case of timeout, max execution time etc.
 
-### Task Instances
+### Task Instance
 
 A task instance represents a specific run of a task in a workflow and is characterized as the combination of a task definition, a workflow task, and a point in time. Task instances also have an unique identifier and an indicative state, which could be "CREATED", "WAITING", "SCHEDULED", "SUBMITTED", "RUNNING", "SUCCESSFUL", "FAILED" etc.
 
