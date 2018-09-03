@@ -1,6 +1,6 @@
-# Kronos Examples
+## Kronos Examples
 
-In this guide will schedule a workflow which runs periodically every 5 mins. The workflow consists of a single task executing shell command printing "Hello World" which will be later modified to show how to configure dependent tasks.
+In this guide will schedule a workflow to runs periodically every 5 mins. The workflow consists of a single task executing shell command printing "Hello World" which will be later modified to show how to configure dependent tasks.
 
 **Prerequisite**
 
@@ -10,155 +10,163 @@ In this guide will schedule a workflow which runs periodically every 5 mins. The
 
 ### Running the sample workflow
 
-* Create task definition to be used in a workflow.
+* Create a namespace for the workflow. We will be scheduling the sample workflow under `cognitree` namespace. The namespace is more like a container to isolate workflows usually used in a multi-tenant environment.
 
-POST /kronos/taskdefs
-
+POST /kronos/namespaces
 ```
 {
-    "name": "echo",
-    "type": "shellCommand",
-    "properties": {
-        "cmd": "echo",
-        "workingDir": "/tmp/",
-        "logDir": "/tmp/"
-    }
+    "name": "cognitree",
+    "description": "cognitree namespace"
 }
 ```
 
-Here, we have defined task definition by name `echo` which is of type `shellCommand`. The task of type `shellCommand` is configured to be handled by [ShellCommandHandler](../tree/master/extensions/shell-handler/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) in `executor.yaml`. Available properties to configure for ShellCommandHandler is detailed out [here](../tree/master/extensions/shell-handler).
-
 * Create workflow
 
-POST /kronos/workflowdefs
+POST /kronos/workflows
+HEADERS namespace=cognitree
 
 ```
 {
     "name": "TestWorkflow",
-    "namespace": "default",
+    "namespace": "cognitree",
     "description": "sample workflow",
-    "schedule": "0 0/5 * 1/1 * ? *",
     "tasks": [
         {
             "name": "TaskOne",
-            "taskDefinitionName": "echo",
+            "type": "shellCommand",
             "properties": {
-                "args": "Hello World"
+                "cmd": "echo",
+                "args": "Hello World",
+                "workingDir": "/tmp/",
+                "logDir": "/tmp/"
             }
         }
     ]
 }
 ```
 
-We have created a workflow which will be scheduled by Kronos every 5 min. The workflow contains only 1 task namely `TaskOne` which uses task definition namely `echo`. Before scheduling `TaskOne` for execution Kronos will club the properties defined at the task definition level and while defining tasks in a workflow. Properties defined at workflow level takes precedence.
+We have created a workflow with name `TestWorkflow`. The workflow contains only 1 task namely `TaskOne` which is of type `shellCommand`. The task of type `shellCommand` is configured to be handled by [ShellCommandHandler](../tree/master/extensions/shell-handler/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) in `executor.yaml`. Available properties to configure for ShellCommandHandler is detailed out [here](../tree/master/extensions/shell-handler).
 
-* Wait for the workflow to be triggered. The workflow will be triggered every 5 min. The next trigger can be viewed by using the [cronmaker](http://www.cronmaker.com) utility.
+* Attach a workflow trigger to schedule the workflow every 5 min
 
-* On trigger Kronos creates an instance of workflow from the provided definition and schedules it for execution. A unique id is assigned every time a workflow is triggered which can be used to query back the status of the workflow.
+POST /kronos/workflows/TestWorkflow/triggers
+HEADERS namespace=cognitree
 
-GET /kronos/workflows
+```
+{
+    "name": "TestWorkflowTrigger",
+    "namespace": "cognitree",
+    "schedule": "0 0/5 * 1/1 * ? *"
+}
+```
+
+Here, we have attached a trigger with name `TestWorkflowTrigger` for workflow `TestWorkflow` and is scheduled every 5 mins.
+
+* Wait for the workflow to be triggered. The workflow will be triggered every 5 min. The next trigger time can be viewed by using the [cronmaker](http://www.cronmaker.com) utility.
+
+* On trigger Kronos creates an job (instance of workflow) and schedules it for execution. A unique id is assigned to each job which can be used to query back the status.
+
+GET /kronos/jobs
+HEADERS namespace=cognitree
 
 Response:
 ```
 [
     {
         "id": "12cd27a7-9215-4ed9-ab3c-4dadd0857e75",
-        "namespace": "default",
-        "name": "TestWorkflow",
+        "namespace": "cognitree",
+        "workflow": "TestWorkflow",
+        "trigger": "TestWorkflowTrigger",
+        "status": RUNNING,
         "createdAt": 1534147440011
     }
 ]
 ```
 
-The response is a list of all the workflow scheduled/ executed in a descending order of `createdAt` field.
+The response is a list of all the jobs scheduled/executed in a descending order of `createdAt` field.
 
-* Copy the unique id from the above response and execute to get the status of tasks executed by the workflow
+* Copy the unique id from the above response and execute to get the complete status of job along with tasks status executed by the job.
 
-GET /kronos/workflows/12cd27a7-9215-4ed9-ab3c-4dadd0857e75/tasks
+GET /kronos/jobs/12cd27a7-9215-4ed9-ab3c-4dadd0857e75
+HEADERS namespace=cognitree
 
 Response:
 ```
-[
-    {
-        "id": "463bdfce-835b-41c2-8a0c-9304eeb828f7",
-        "workflowId": "12cd27a7-9215-4ed9-ab3c-4dadd0857e75",
-        "namespace": "default",
-        "name": "TaskOne",
-        "type": "shellCommand",
-        "timeoutPolicy": null,
-        "maxExecutionTime": "1d",
-        "dependsOn": [],
-        "properties": {
-            "args": "Hello World",
-            "cmd": "echo",
-            "logDir": "/tmp/",
-            "workingDir": "/tmp/"
-        },
-        "status": "SUCCESSFUL",
-        "statusMessage": null,
-        "createdAt": 1534147440011,
-        "submittedAt": 1534147440014,
-        "completedAt": 1534147440016
-    }
-]
+{
+    "id": "5b06933d-5e9a-43d6-9ec8-eb5d44817d7f",
+    "namespace": "cognitree",
+    "workflow": "workflow",
+    "trigger": "TestWorkflowTrigger",
+    "status": "SUCCESSFUL",
+    "createdAt": 1534147440011,
+    "completedAt": 1534147440017,
+    "tasks": [
+        {
+            "name": "TaskOne",
+            "jobId": "12cd27a7-9215-4ed9-ab3c-4dadd0857e75",
+            "namespace": "cognitree",
+            "type": "shellCommand",
+            "maxExecutionTime": "1d",
+            "dependsOn": [],
+            "properties": {
+                "args": "Hello World",
+                "cmd": "echo",
+                "logDir": "/tmp/",
+                "workingDir": "/tmp/"
+            },
+            "status": "SUCCESSFUL",
+            "createdAt": 1534147440011,
+            "submittedAt": 1534147440014,
+            "completedAt": 1534147440016
+        }
+    ]
+}
 ```
 
 ### Dependant Tasks in a Workflow
 
-* Create one more task definition to be used in a workflow.
-
-POST /kronos/taskdefs
-
-```
-{
-    "name": "sleep",
-    "type": "shellCommand",
-    "properties": {
-        "cmd": "sleep",
-        "args": 10,
-        "workingDir": "/tmp/",
-        "logDir": "/tmp/"
-    }
-}
-```
-
-Here, we have defined task definition by name `sleep` which is again of type `shellCommand`.
-
 * Update existing workflow `TestWorkflow` to define tasks with dependency.
 
-PUT /kronos/workflowdefs/TestWorkflow
+PUT /kronos/workflows/TestWorkflow
+HEADERS namespace=cognitree
 
 ```
 {
     "name": "TestWorkflow",
-    "namespace": "default",
+    "namespace": "cognitree",
     "description": "sample workflow",
-    "schedule": "0 0/5 * 1/1 * ? *",
     "tasks": [
         {
             "name": "TaskOne",
-            "taskDefinitionName": "echo",
+            "type": "shellCommand",
             "properties": {
-                "args": "Hello World"
+                "cmd": "echo",
+                "args": "Hello World",
+                "workingDir": "/tmp/",
+                "logDir": "/tmp/"
             }
         },
         {
             "name": "TaskTwo",
-            "taskDefinitionName": "sleep",
+            "type": "shellCommand",
             "properties": {
-                "args": 120
+                "cmd": "sleep",
+                "args": 120,
+                "workingDir": "/tmp/",
+                "logDir": "/tmp/"
             }
         },
         {
             "name": "TaskThree",
-            "taskDefinitionName": "echo",
+            "type": "shellCommand",
             "properties": {
-                "args": "Hello World from TaskThree"
+                "cmd": "echo",
+                "args": "Hello World from TaskThree",
+                "workingDir": "/tmp/",
+                "logDir": "/tmp/"
             },
             "dependsOn": [
-                {
-                    "name": "TaskTwo"
-                }
+                "TaskTwo"
             ]
         }
     ]

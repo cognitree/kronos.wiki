@@ -33,10 +33,11 @@ A store is used to persist the current state of Kronos.
 
 A custom store needs to implement :
 
-* [WorkflowDefinitionStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowDefinitionStore.java)
-* [TaskDefinitionStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskDefinitionStore.java)
-* [WorkflowStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowStore.java)
+* [NamespaceStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/NamespaceStore.java)
 * [TaskStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskStore.java) interface.
+* [WorkflowStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowStore.java)
+* [WorkflowTriggerStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowTriggerStore.java)
+* [JobStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/JobStore.java)
 
 To configure a custom store refer [link](configuration#store).
 

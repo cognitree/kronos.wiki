@@ -60,6 +60,7 @@ Here, we will setup Kronos in a distributed mode and will run the scheduler and 
 ### Prerequisite
 * Ensure Java version 8 or above is installed.
 * SQLite3 database
+* Kafka up and running
 
 Follow these steps to get started
 

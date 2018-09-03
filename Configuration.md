@@ -6,51 +6,32 @@ Scheduler configuration is defined in `scheduler.yaml` file and is picked by the
 ### Store
 A pluggable persistence store to maintain the state of the system.
 
-### Workflow Definition Store
-A workflow definition store is configured in the `scheduler.yaml` file under `workflowDefinitionStoreConfig` section and is used to store workflow definitions. The user can also provide a [custom implementation of workflow definition store](extensions#store).
+#### Namespace Store
+A namespace store is configured in the `scheduler.yaml` file under `namespaceStoreConfig` section and is used to store namespaces. The user can also provide a [custom implementation of namespace store](extensions#store).
 
-| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
-|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
-| taskStoreClass   | fully qualified class name of the WorkflowDefinitionStore implementation  | string       | None         | yes       |
-| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+| KEY          | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|--------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| storeClass   | fully qualified class name of the NamespaceStore implementation           | string       | None         | yes       |
+| config       | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
 
 ```
-workflowDefinitionStoreConfig:
-  storeClass: com.cognitree.kronos.store.SQLiteWorkflowDefinitionStore
+namespaceStoreConfig:
+  storeClass: com.cognitree.kronos.store.SQLiteNamespaceStore
   config:
     connectionURL: jdbc:sqlite:kronos.db
     username:
     password:
 ```
 
-In the above sample, a [sqlite workflow definition store](../tree/master/extensions/sqlite-store) is configured.
-
-#### Task Definition Store
-A task definition store is configured in the `scheduler.yaml` file under `taskDefinitionStoreConfig` section and is used to store task definitions. The user can also provide a [custom implementation of task definition store](extensions#store).
-
-| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
-|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
-| taskStoreClass   | fully qualified class name of the TaskDefinitionStore implementation      | string       | None         | yes       |
-| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
-
-```
-taskDefinitionStoreConfig:
-  storeClass: com.cognitree.kronos.store.SQLiteTaskDefinitionStore
-  config:
-    connectionURL: jdbc:sqlite:kronos.db
-    username:
-    password:
-```
-
-In the above sample, a [sqlite task definition store](../tree/master/extensions/sqlite-store) is configured.
+In the above sample, a [sqlite namespace store](../tree/master/extensions/sqlite-store) is configured.
 
 #### Workflow Store
-A workflow store is configured in the `scheduler.yaml` file under `taskStoreConfig` section and is used to store the scheduled instances of the workflow. The user can also provide a [custom implementation of workflow store](extensions#store).
+A workflow store is configured in the `scheduler.yaml` file under `workflowStoreConfig` section and is used to store workflows. The user can also provide a [custom implementation of workflow store](extensions#store).
 
-| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
-|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
-| taskStoreClass   | fully qualified class name of the WorkflowStore implementation            | string       | None         | yes       |
-| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+| KEY          | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|--------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| storeClass   | fully qualified class name of the WorkflowStore implementation            | string       | None         | yes       |
+| config       | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
 
 ```
 workflowStoreConfig:
@@ -63,13 +44,51 @@ workflowStoreConfig:
 
 In the above sample, a [sqlite workflow store](../tree/master/extensions/sqlite-store) is configured.
 
-#### Task Store
-A task store is configured in the `scheduler.yaml` file under `taskStoreConfig` section and is used to store the current state of the scheduler. The user can also provide a [custom implementation of task store](extensions#store).
+#### Workflow Trigger Store
+A workflow trigger store is configured in the `scheduler.yaml` file under `workflowTriggerStoreConfig` section and is used to store the workflow triggers. The user can also provide a [custom implementation of workflow trigger store](extensions#store).
 
-| KEY              | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
-|------------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
-| taskStoreClass   | fully qualified class name of the TaskStore implementation                | string       | None         | yes       |
-| config           | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+| KEY          | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|--------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| storeClass   | fully qualified class name of the WorkflowTriggerStore implementation     | string       | None         | yes       |
+| config       | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+
+```
+workflowTriggerStoreConfig:
+  storeClass: com.cognitree.kronos.store.SQLiteWorkflowTriggerStore
+  config:
+    connectionURL: jdbc:sqlite:kronos.db
+    username:
+    password:
+```
+
+In the above sample, a [sqlite workflow trigger store](../tree/master/extensions/sqlite-store) is configured.
+
+#### Job Store
+A job store is configured in the `scheduler.yaml` file under `jobStoreConfig` section and is used to store the runtime instance of workflows i.e jobs. The user can also provide a [custom implementation of job store](extensions#store).
+
+| KEY          | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|--------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| storeClass   | fully qualified class name of the JobStore implementation                 | string       | None         | yes       |
+| config       | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
+
+```
+jobStoreConfig:
+  storeClass: com.cognitree.kronos.store.SQLiteJobStore
+  config:
+    connectionURL: jdbc:sqlite:kronos.db
+    username:
+    password:
+```
+
+In the above sample, a [sqlite job store](../tree/master/extensions/sqlite-store) is configured.
+
+#### Task Store
+A task store is configured in the `scheduler.yaml` file under `taskStoreConfig` section and is used to store the runtime instances of workflow tasks. The user can also provide a [custom implementation of task store](extensions#store).
+
+| KEY          | DESCRIPTION                                                               | TYPE         | DEFAULT      | MANDATORY |
+|--------------|---------------------------------------------------------------------------|--------------|--------------|-----------|
+| storeClass   | fully qualified class name of the TaskStore implementation                | string       | None         | yes       |
+| config       | additional configuration required by the store during instantiation       | objectnode   | None         | no        |
 
 ```
 taskStoreConfig:

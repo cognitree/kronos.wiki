@@ -18,7 +18,9 @@ Kronos consists of three key components:
 
 ## Getting Started
 
-Please visit this [guide](getting-started#setting-up-standalone-kronos) to setup a standalone web server to try out Kronos. For a more serious production ready setup running in a distributed mode check this [guide](getting-started#setting-up-distributed-kronos).
+Please visit this [guide](getting-started#setting-up-standalone-kronos) to setup a `standalone` web server to try out Kronos. For production ready setup with load distribution features enabled, check this [guide](getting-started#setting-up-distributed-kronos) for running in a `distributed` mode.
+
+Documentation to `embed` Kronos into existing application will be updated soon.
 
 ## Running a Sample Workflow
 
@@ -30,4 +32,4 @@ Please visit this [guide](concepts) to understand the concept of a workflow in K
 
 ## Extensibility
 
-Each component of Kronos is extensible from task handler to persistence store to messaging queue. Although Kronos comes with pre built extensions for each of the pluggable component, one can easily plug in a custom implementation. Please visit this [extension guide](extensions) to get an idea about existing extensions and how to write one.
+Each component of Kronos is extensible from task handler to persistence store to messaging queue. Although Kronos comes with pre built extensions for each of the pluggable components, one can easily build a custom implementation. Please visit this [extension guide](extensions) to get an idea about existing extensions and how to write one.
