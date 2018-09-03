@@ -1,6 +1,6 @@
-Kronos was implemented at Cognitree to run and manage recurring big data workflows.
+Kronos was implemented at Cognitree to run and manage recurring Big data workflows.
 
-**Workflow**: A workflow is a set of tasks that needs to be run periodically. These tasks can be dependent on each other.
+**Workflow**: A workflow is a set of tasks that need to be run periodically. These tasks can be dependent on each other.
 
 Use Kronos to execute a set of ordered tasks periodically at the specified time interval. Kronos execute these tasks over an array of executors while following the specified dependencies. The ability to plug in custom handler allows you to execute any type of task.
 
@@ -32,4 +32,4 @@ Please visit this [guide](concepts) to understand the concept of a workflow in K
 
 ## Extensibility
 
-Each component of Kronos is extensible from task handler to persistence store to messaging queue. Although Kronos comes with pre built extensions for each of the pluggable components, one can easily build a custom implementation. Please visit this [extension guide](extensions) to get an idea about existing extensions and how to write one.
+Each component of Kronos is extensible from task handler to the persistence store to messaging queue. Although Kronos comes with pre-built extensions for each of the pluggable components, one can easily build a custom implementation. Please visit this [extension guide](extensions) to get an idea about existing extensions and how to write one.
