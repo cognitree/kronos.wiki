@@ -14,7 +14,7 @@ The distribution of Kronos contains the following directories :
 
 | FOLDER    | DESCRIPTION                                                       |
 |-----------|-------------------------------------------------------------------|
-| sbin      | script to start/ stop Kronos web application                      |
+| sbin      | scripts to start/ stop Kronos web application                      |
 | conf      | configuration files for Kronos web application                    |
 | jars      | jars dependencies for Kronos and Kronos extensions                |
 | webapp    | the web files for Kronos web server                               |
@@ -71,7 +71,7 @@ The distribution of Kronos contains the following directories :
 
 | FOLDER    | DESCRIPTION                                                       |
 |-----------|-------------------------------------------------------------------|
-| sbin      | script to start/ stop Kronos web application                      |
+| sbin      | scripts to start/ stop Kronos web application                      |
 | conf      | configuration files for Kronos web application                    |
 | jars      | jars dependencies for Kronos and Kronos extensions                |
 | webapp    | the web files for Kronos web server                               |
@@ -145,3 +145,5 @@ $ ./sbin/kronos.sh stop executor
 **Note**: The startup script currently will stop both the scheduler and executor if running on the same node. The issue will be fixed soon
 
 This concludes setting up Kronos web application in a distributed mode. The tasks scheduled by the scheduler will be picked by executor from the message queue. One can deploy multiple instances of the executor to distribute load across executors.
+
+What next? Head on to [running the example guide](#running-the-example) to schedule a simple workflow executing shell command tasks.
