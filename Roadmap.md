@@ -6,7 +6,7 @@
 * Pluggable timeout policy
 * Pluggable message queue
 * Ability to pass metadata between dependent tasks
-* 
+* Ability to specify a start and end time for a trigger
 
 ### Upcoming Features
 
