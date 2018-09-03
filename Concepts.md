@@ -1,6 +1,6 @@
 ### Namespace
 
-In Kronos, everything belongs to a namespace. It allows user to seggregate workflows across namespaces for multi tenant environment.
+In Kronos, everything belongs to a namespace. It allows the user to segregate workflows across namespaces for the multi-tenant environment.
 
 ### Workflow
 
@@ -12,19 +12,19 @@ In this way, a workflow defines how you want to carry out the execution of these
 
 ### Workflow Trigger
 
-The way workflow defines how to carry out the execution of tasks, a workflow trigger defines when to execute a workflow. A trigger contains an optional start and end time with a mandatory schedule. In absence of a start and end time, the trigger is active until detached from the workflow. This allows users to defines workflow separately and then attach triggers to it to schedule it for execution. The separation also allows a user to attach multiple triggers to the same workflow.
+The way a workflow defines how to carry out the execution of tasks, a workflow trigger defines when to execute a workflow. A trigger contains an optional start and end time with a mandatory schedule. In absence of a start and end time, the trigger is active until detached from the workflow. This allows users to defines workflow separately and then attach triggers to it to schedule it for execution. The separation also allows a user to attach multiple triggers to the same workflow.
 
 ### Job (Runtime instance of Workflow)
 
-A Job represents a specific run of a workflow at a point in time scheduled through the trigger. Job has an unique identifier and an indicative state, which could be "CREATED", "RUNNING", "FAILED", "SUCCESSFUL".
+A Job represents a specific run of a workflow at a point in time scheduled through the trigger. The job has a unique identifier and an indicative state, which could be "CREATED", "RUNNING", "FAILED", "SUCCESSFUL".
 
 ### Workflow Task
 
-Tasks in a workflow are specified while defining (creating) a workflow. A task is composed of a set of attributes required by the Kronos during execution like type of task (used to determine the handler used for its execution), policy to apply in case of timeout, max execution time etc.
+Tasks in a workflow are specified while defining (creating) a workflow. A task is composed of a set of attributes required by the Kronos during execution like the type of task (used to determine the handler used for its execution), policy to apply in case of timeout, max execution time etc.
 
 ### Task Instance
 
-A task instance represents a specific instance of a workflow task in a job at a point in time. Task instances also have an unique identifier and an indicative state, which could be "CREATED", "WAITING", "SCHEDULED", "SUBMITTED", "RUNNING", "SUCCESSFUL", "FAILED".
+A task instance represents a specific instance of a workflow task in a job at a point in time. Task instances also have a unique identifier and an indicative state, which could be "CREATED", "WAITING", "SCHEDULED", "SUBMITTED", "RUNNING", "SUCCESSFUL", "FAILED".
 
 ### Task Handler
 
@@ -37,4 +37,4 @@ Kronos provides the following task handlers as part of the distribution.
 * **Shell Command Handler**- executes a bash command.
 * **Spark Handler** - submits a Spark job to a Spark cluster for execution and tracks the status.
 
-In addition to these pre-built handlers, Kronos allows user to plug in a [custom handler](extensions#task-handler) to execute a specific type of task.
+In addition to these pre-built handlers, Kronos allows a user to plug in a [custom handler](extensions#task-handler) to execute a specific type of task.
