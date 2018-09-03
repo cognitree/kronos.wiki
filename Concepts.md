@@ -22,7 +22,7 @@ A Job represents a specific run of a workflow at a point in time scheduled throu
 
 Tasks in a workflow are specified while defining (creating) a workflow. A task is composed of a set of attributes required by the Kronos during execution like type of task (used to determine the handler used for its execution), policy to apply in case of timeout, max execution time etc.
 
-### Task Instances
+### Task Instance
 
 A task instance represents a specific instance of a workflow task in a job at a point in time. Task instances also have an unique identifier and an indicative state, which could be "CREATED", "WAITING", "SCHEDULED", "SUBMITTED", "RUNNING", "SUCCESSFUL", "FAILED".
 
