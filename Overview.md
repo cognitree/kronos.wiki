@@ -18,9 +18,7 @@ Kronos consists of three key components:
 
 ## Getting Started
 
-Please visit this [guide](getting-started#setting-up-standalone-kronos) to setup a `standalone` web server to try out Kronos. For production ready setup with load distribution features enabled, check this [guide](getting-started#setting-up-distributed-kronos) for running in a `distributed` mode.
-
-Documentation to `embed` Kronos into existing application will be updated soon.
+Please visit this [guide](Standalone-Kronos) to setup a `standalone` web server to try out Kronos. For production ready setup with load distribution features enabled, check this [guide](Distributed-Kronos) for running in a `distributed` mode.
 
 ## Running a Sample Workflow
 

@@ -56,7 +56,10 @@ HEADERS namespace=cognitree
 {
     "name": "TestWorkflowTrigger",
     "namespace": "cognitree",
-    "schedule": "0 0/5 * 1/1 * ? *"
+    "schedule": {
+        "type": "cron",
+        "cronExpression": "0 0/5 * 1/1 * ? *"
+    }
 }
 ```
 
@@ -66,7 +69,7 @@ Here, we have attached a trigger with name `TestWorkflowTrigger` for workflow `T
 
 * On trigger Kronos creates an job (instance of workflow) and schedules it for execution. A unique id is assigned to each job which can be used to query back the status.
 
-GET /kronos/jobs
+GET /kronos/workflows/TestWorkflow/jobs
 HEADERS namespace=cognitree
 
 Response:
@@ -87,7 +90,7 @@ The response is a list of all the jobs scheduled/executed in a descending order 
 
 * Copy the unique id from the above response and execute to get the complete status of job along with tasks status executed by the job.
 
-GET /kronos/jobs/12cd27a7-9215-4ed9-ab3c-4dadd0857e75
+GET /kronos/workflows/TestWorkflow/jobs/12cd27a7-9215-4ed9-ab3c-4dadd0857e75
 HEADERS namespace=cognitree
 
 Response:
@@ -106,7 +109,7 @@ Response:
             "jobId": "12cd27a7-9215-4ed9-ab3c-4dadd0857e75",
             "namespace": "cognitree",
             "type": "shellCommand",
-            "maxExecutionTime": "1d",
+            "maxExecutionTimeInMs": 86400,
             "dependsOn": [],
             "properties": {
                 "args": "Hello World",

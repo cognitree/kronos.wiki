@@ -8,7 +8,8 @@ Kronos enables custom implementations of its pluggable components. There are few
 * Queue
     - [Kafka Queue](../tree/master/extensions/kafka-queue)
 * Store
-    - [SQLite store](../tree/master/extensions/sqlite-store)
+    - [Standard JDBC store](../tree/master/extensions/jdbc-store)
+    - [Embedded HSQL store](../tree/master/extensions/embedded-hsql-store)
 
 ## Building a custom extension
 
@@ -33,18 +34,4 @@ Custom queue needs to implement two interfaces - [Producer.java](../blob/master/
 
 A store is used to persist the current state of Kronos.
 
-A custom store needs to implement :
-
-* [NamespaceStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/NamespaceStore.java)
-* [TaskStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/TaskStore.java) interface.
-* [WorkflowStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowStore.java)
-* [WorkflowTriggerStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/WorkflowTriggerStore.java)
-* [JobStore](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/JobStore.java)
-
-To configure a custom store refer [link](configuration#store).
-
-### Timeout Policy
-
-Policies can be defined to apply in case of task times out.
-
-A timeout policy needs to implement the [TimeoutPolicy](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/policies/TimeoutPolicy.java) interface. To configure a timeout policy refer [link](configuration#timeout-policy).
+A custom store needs to implement [StoreProvider](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/StoreProvider.java) interface. To configure a custom store refer [link](configuration#store).

@@ -3,7 +3,6 @@
 * Schedule CRON based workflow
 * Extensible task handler framework
 * Pluggable persistence store
-* Pluggable timeout policy
 * Pluggable message queue
 * Ability to pass metadata between dependent tasks
 * Ability to specify a start and end time for a trigger

@@ -19,7 +19,6 @@ The architecture is flexible and extensible with each component of the Kronos de
 * **Dependency Management**: Define/manage dependency among tasks in a workflow.
 * **Dynamic**: Define/modify workflow at runtime.
 * **Extensible**: Define custom task handlers and persistence store.
-* **Policy Driven**: Define custom policies to handle timeouts and exceptions.
 * **Fault Tolerant**: Handle system/process faults.
 * **Flexible deployment model**: Embed as a library or deploy in standalone or distributed mode.
 
