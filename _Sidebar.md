@@ -6,6 +6,7 @@
    * [Configuration](configuration)
       * [Scheduler Configuration](configuration#scheduler-configuration)
          * [Store](configuration#store)
+         * [Email Notifications](configuration#email-notifications)
       * [Executor Configuration](configuration#executor-configuration)
          * [Task Handler](configuration#task-handler)
       * [Queue Configuration](configuration#queue-configuration)

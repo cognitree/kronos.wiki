@@ -6,12 +6,12 @@ Scheduler configuration is defined in `scheduler.yaml` file and is picked by the
 ### Store
 A pluggable persistence store to maintain the state of the system.
 
-A store is configured in the `scheduler.yaml` file under `storeProviderConfig` section and is used to store the state of Kronos. The user can also provide a [custom implementation of store](extensions#store).
+A store is configured in the `scheduler.yaml` file under `storeServiceConfig` section and is used to store the state of Kronos. The user can also provide a [custom implementation of store](extensions#store).
 
-| KEY           | DESCRIPTION                                                                  | TYPE         | DEFAULT      | MANDATORY |
-|---------------|------------------------------------------------------------------------------|--------------|--------------|-----------|
-| providerClass | fully qualified class name of the StoreProvider implementation               | string       | None         | yes       |
-| config        | additional configuration required by the store provider during instantiation | objectnode   | None         | no        |
+| KEY               | DESCRIPTION                                                                  | TYPE         | DEFAULT      | MANDATORY |
+|-------------------|------------------------------------------------------------------------------|--------------|--------------|-----------|
+| storeServiceClass | fully qualified class name of the StoreService implementation                | string       | None         | yes       |
+| config            | additional configuration required by the store provider during instantiation | objectnode   | None         | no        |
 
 ```
 storeServiceConfig:
@@ -24,6 +24,22 @@ storeServiceConfig:
 ```
 
 In the above sample, a [standard jdbc store](../tree/master/extensions/jdbc-store) is configured.
+
+### Email Notifications
+
+Kronos can be configured to send email notifications to a number of recepients if a job is successful or failed. A email service is configured in the `scheduler.yaml` file under `mailConfig` section and is used to send the email notifications.
+
+| KEY       | DESCRIPTION                                   | TYPE     | DEFAULT      | MANDATORY |
+|-----------|-----------------------------------------------|----------|--------------|-----------|
+| smtpHost  | smtp server host                              | string   | None         | yes       |
+| port      | smtp server port                              | int      | None         | yes       |
+| userEmail | email address to use to send email            | string   | None         | yes       |
+| password  | password to use for the above email address   | string   | None         | yes       |
+| fromName  | name to set as `from` while sending email     | string   | None         | yes       |
+| fromEmail | email to set as `frome` while sending email   | string   | None         | yes       |
+| replyTo   | set the reply to address while sending email  | string   | fromEmail    | no        |
+
+**Note:** Recepient for email notification is configured at a workflow level. Check [creating workflow guide](creating-workflow) for more details.
 
 ## Executor Configuration
 Executor configuration is defined in `executor.yaml` file and is picked by the Kronos from classpath to initialize and start the executor. 

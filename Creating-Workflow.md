@@ -13,6 +13,10 @@ A [workflow](../blob/master/common/src/main/java/com/cognitree/kronos/model/Work
 | namespace        | namespace the workflow belongs to (used in multi-tenancy)                             | map                 | None         | yes       |
 | description      | a short description about workflow                                                    | map                 | None         | no        |
 | tasks            | list of tasks part of the workflow defined as workflow task(see below)                | list<workflow task> | None         | yes       |
+| emailOnSuccess   | list of recepient to send email on success                                            | list<string>        | None         | no        |
+| emailOnFailure   | list of recepient to send email on failure                                            | list<string>        | None         | no        |
+
+**Note:** Email notifications will be sent only if mail service is configured while starting the scheduler. To configure mail service in scheduler check out [configuring email notifications guide](configuration#email-notifications).
 
 A [workflow task](../blob/master/common/src/main/java/com/cognitree/kronos/model/Workflow.java) in Kronos is defined as:
 
