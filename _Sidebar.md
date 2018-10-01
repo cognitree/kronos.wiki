@@ -1,6 +1,8 @@
 * [Kronos](home)
    * [Overview](overview)
-   * [Getting Started](getting-started)
+   * Getting Started
+      * [Setting up standalone Kronos](standalone-kronos)
+      * [Setting up distributed Kronos](distributed-kronos)
    * [Concepts](concepts)
    * [Running the example](running-the-example)
    * [Configuration](configuration)
