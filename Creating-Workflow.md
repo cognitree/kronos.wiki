@@ -13,8 +13,8 @@ A [workflow](../blob/master/common/src/main/java/com/cognitree/kronos/model/Work
 | namespace        | namespace the workflow belongs to (used in multi-tenancy)                             | map                 | None         | yes       |
 | description      | a short description about workflow                                                    | map                 | None         | no        |
 | tasks            | list of tasks part of the workflow defined as workflow task(see below)                | list<workflow task> | None         | yes       |
-| emailOnSuccess   | list of recepient to send email on success                                            | list<string>        | None         | no        |
-| emailOnFailure   | list of recepient to send email on failure                                            | list<string>        | None         | no        |
+| emailOnSuccess   | list of recipient to send email on success                                            | list<string>        | None         | no        |
+| emailOnFailure   | list of recipient to send email on failure                                            | list<string>        | None         | no        |
 
 **Note:** Email notifications will be sent only if mail service is configured while starting the scheduler. To configure mail service in scheduler check out [configuring email notifications guide](configuration#email-notifications).
 
@@ -41,18 +41,19 @@ A [workflow trigger](../blob/master/common/src/main/java/com/cognitree/kronos/mo
 | workflow         | name of the workflow to assign the trigger                                            | string       | None         | yes       |
 | namespace        | namespace the workflow trigger belongs to (used in multi-tenancy)                     | map          | None         | yes       |
 | startAt          | time in millis to start the scheduling of workflow                                    | long         | None         | no        |
-| schedule         | defines the schedule (can be a cron/ simple/ daily or calendar type)                  | schedule     | None         | yes       |
+| schedule         | defines the schedule (can be a cron/ simple/ fixed/ daily or calendar type)           | schedule     | None         | yes       |
 | endAt            | time in millis to stop the scheduling of workflow                                     | long         | None         | no        |
 | enabled          | enable/ disable a trigger, disabled trigger won’t schedule workflow for execution     | boolean      | true         | no        |
 
 **Schedule**
 
-Kronos supports 4 type of schedule
+Kronos supports 5 type of schedule.
 
 * simple - defines strict/literal interval-based schedules for workflow (can be compared directly with quartz simple schedule)
 * cron - defines [CronExpression](https://en.wikipedia.org/wiki/Cron#CRON_expression) based schedules for workflow (can be compared directly with quartz cron based schedule)
 * calendar - defines calendar time (day, week, month, year) interval-based schedules for workflow (can be compared directly with quartz calendar interval schedule)
-* daily_time - provide an extra convenient method for you to set the trigger's endTimeOfDay (can be compared directly with quartz daily time interval schedule)
+* daily_time - provide an extra convenient method for you to set the trigger's start time and end time of the day (can be compared directly with quartz daily time interval schedule)
+* fixed - schedule workflow at a fixed delay, each execution is scheduled relative to the actual execution time of the previous execution of workflow.
 
 **simple**
 
@@ -83,7 +84,7 @@ Kronos supports 4 type of schedule
 |---------------------------------------|---------------------------------------------------------------------------------------|--------------|-------------|-----------|
 | type                                  | type of schedule (should be calendar)                                                 | enum         | None        | yes       |
 | misfireInstruction                    | set the trigger mis fire instruction                                                  | int          | 0           | no        |
-| repeatInterval                        | the interval at which the trigger should repeat                                       | string       | 1           | no        |
+| repeatInterval                        | the interval at which the trigger should repeat                                       | long         | 1           | no        |
 | repeatIntervalUnit                    | the time unit (IntervalUnit) of the interval                                          | intervalunit | Day         | no        |
 | preserveHourOfDayAcrossDaylightSavings| If intervals are a day or greater, this property (set to true) will cause the firing of the trigger to always occur at the same time of day,(the time of day of the startTime) regardless of daylight saving time transitions.                     | boolean      | false       | no        |
 | skipDayIfHourDoesNotExist             | If intervals are a day or greater, and preserveHourOfDayAcrossDaylightSavings property is set to true, and thehour of the day does not exist on a given day for which the trigger would fire, the day will be skipped and the trigger advanced a secondinterval if this property is set to true.                                       | boolean      | false       | no        |
@@ -99,7 +100,7 @@ Available values for `repeatIntervalUnit` are: MILLISECOND, SECOND, MINUTE, HOUR
 |----------------------|---------------------------------------------------------------------------------------|--------------|-----------------|-----------|
 | type                 | type of schedule (should be daily_time)                                               | enum         | None            | yes       |
 | misfireInstruction   | set the trigger mis fire instruction                                                  | int          | 0               | no        |
-| repeatInterval       | the interval at which the trigger should repeat                                       | string       | 1               | no        |
+| repeatInterval       | the interval at which the trigger should repeat                                       | long         | 1               | no        |
 | repeatIntervalUnit   | the time unit (IntervalUnit) of the interval                                          | string       | Minute          | no        |
 | repeatCount          | the number of time the trigger will repeat                                            | int          | -1              | no        |
 | startTimeOfDay       | set the trigger to begin firing each day at the given time                            | timeofday    |                 | no        |
@@ -115,4 +116,11 @@ Available values for `repeatIntervalUnit` are: MILLISECOND, SECOND, MINUTE, HOUR
 
 Available values for `repeatIntervalUnit` are: MILLISECOND, SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, YEAR.
 
-Sample workflows and triggers are available [here](../blob/master/samples) in yaml format for reference.
+**fixed**
+
+| KEY                  | DESCRIPTION                                                                                 | TYPE         | DEFAULT         | MANDATORY |
+|----------------------|---------------------------------------------------------------------------------------------|--------------|-----------------|-----------|
+| type                 | type of schedule (should be fixed)                                                          | enum         | None            | yes       |
+| intervalInMs         | the interval in milliseconds at which the trigger should repeat from the previous execution | long         | 0               | no       |
+
+Sample workflows and triggers are available [here](../blob/master/samples) for reference.

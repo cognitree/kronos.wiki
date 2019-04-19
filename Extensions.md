@@ -10,6 +10,7 @@ Kronos enables custom implementations of its pluggable components. There are few
 * Store
     - [Standard JDBC store](../tree/master/extensions/jdbc-store)
     - [Embedded HSQL store](../tree/master/extensions/embedded-hsql-store)
+    - [Mongo Store](../tree/master/extensions/mongo-store)
 
 ## Building a custom extension
 

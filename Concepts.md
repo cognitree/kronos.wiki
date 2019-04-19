@@ -24,7 +24,7 @@ Tasks in a workflow are specified while defining (creating) a workflow. A task i
 
 ### Task Instance
 
-A task instance represents a specific instance of a workflow task in a job at a point in time. Task instances also have a unique identifier and an indicative state, which could be "CREATED", "WAITING", "SCHEDULED", "SUBMITTED", "RUNNING", "SUCCESSFUL", "FAILED".
+A task instance represents a specific instance of a workflow task in a job at a point in time. Task instances also have a unique identifier and an indicative state, which could be "CREATED", "WAITING", "SCHEDULED", "SUBMITTED", "RUNNING", "SUCCESSFUL", "SKIPPED", "FAILED".
 
 ### Task Handler
 
