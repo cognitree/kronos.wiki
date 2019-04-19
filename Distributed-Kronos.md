@@ -8,7 +8,7 @@ Here, we will setup Kronos in a distributed mode and will run the scheduler and 
 
 Follow these steps to get started
 
-* Download a distribution of Kronos from [release page](../releases).
+* Download distribution of Kronos from [release page](../releases).
 * Unzip the downloaded distribution and change directory into it.
 
 The distribution of Kronos contains the following directories :
@@ -85,8 +85,6 @@ http://localhost:8080/
 $ ./sbin/kronos.sh stop scheduler
 $ ./sbin/kronos.sh stop executor
 ```
-
-**Note**: The startup script currently will stop both the scheduler and executor if running on the same node. The issue will be fixed soon
 
 This concludes setting up Kronos web application in a distributed mode. The tasks scheduled by the scheduler will be picked by executor from the message queue. One can deploy multiple instances of the executor to distribute load across executors.
 This setup uses a RAM store which keeps all its data in RAM and thus won't be able to retain its state on restart.
