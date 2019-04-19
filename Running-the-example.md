@@ -4,7 +4,7 @@ In this guide will schedule a workflow to runs periodically every 5 mins. The wo
 
 **Prerequisite**
 
-* Kronos up and running (Refer getting started guide- [Standalone](#standalone-kronos), [Distributed](#distributed-kronos))
+* Kronos up and running (Refer getting started guide- [Standalone](standalone-kronos), [Distributed](distributed-kronos))
 
 **Note:** The getting started guide configures a [ShellCommandHandler](../tree/master/extensions/shell-handler/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) which executes tasks of type `shellCommand`. We will be using this handler in the example below. The handler configuration is defined in `executor.yaml`.
 
