@@ -3,11 +3,10 @@ The standalone Kronos web application runs both the scheduler and executor as pa
 
 ### Prerequisite
 * Ensure Java version 8 or above is installed.
-* SQLite3 database
 
 Follow these steps to get started
 
-* Download a distribution of Kronos from [release page](../releases).
+* Download distribution of Kronos from [release page](../releases).
 * Unzip the downloaded distribution and change directory into it.
 
 The distribution of Kronos contains the following directories :
