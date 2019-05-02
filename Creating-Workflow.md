@@ -13,6 +13,7 @@ A [workflow](../blob/master/common/src/main/java/com/cognitree/kronos/model/Work
 | namespace        | namespace the workflow belongs to (used in multi-tenancy)                             | map                 | None         | yes       |
 | description      | a short description about workflow                                                    | map                 | None         | no        |
 | tasks            | list of tasks part of the workflow defined as workflow task(see below)                | list<workflow task> | None         | yes       |
+| properties       | global properties available to each workflow task within the workflow. The task can refer to a property defined at a workflow level as ${workflow.prop_name} where prop_name is the name of the property defined at workflow level | map          | None         | no        |
 | emailOnSuccess   | list of recipient to send email on success                                            | list<string>        | None         | no        |
 | emailOnFailure   | list of recipient to send email on failure                                            | list<string>        | None         | no        |
 
@@ -20,16 +21,37 @@ A [workflow](../blob/master/common/src/main/java/com/cognitree/kronos/model/Work
 
 A [workflow task](../blob/master/common/src/main/java/com/cognitree/kronos/model/Workflow.java) in Kronos is defined as:
 
-| KEY                 | DESCRIPTION                                                                         | TYPE         | DEFAULT      | MANDATORY |
-|---------------------|-------------------------------------------------------------------------------------|--------------|--------------|-----------|
-| name                | name of the task                                                                    | string       | None         | yes       |
-| type                | type of task (used to identify the task handler for executing the task)             | string       | None         | yes       |
-| properties          | properties required by the task handler to execute the task                         | map          | None         | no        |
-| dependsOn           | list of tasks (name) current task depends on                                        | list<string> | None         | no        |
-| maxExecutionTimeInMs| max allowed time for the task to finish execution in millisecond                    | long         | 86400        | no        |
-| enabled             | enable/ disable a task, disabled tasks won’t be picked for execution                | boolean      | true         | no        |
+| KEY                 | DESCRIPTION                                                                            | TYPE         | DEFAULT      | MANDATORY |
+|---------------------|----------------------------------------------------------------------------------------|--------------|--------------|-----------|
+| name                | name of the task                                                                       | string       | None         | yes       |
+| type                | type of task (used to identify the task handler for executing the task)                | string       | None         | yes       |
+| properties          | properties required by the task handler to execute the task                            | map          | None         | no        |
+| dependsOn           | list of tasks (name) current task depends on                                           | list<string> | None         | no        |
+| maxExecutionTimeInMs| max allowed time for the task to finish execution in millisecond                       | long         | 86400        | no        |
+| enabled             | enable/ disable a task, disabled tasks won’t be picked for execution                   | boolean      | true         | no        |
+| policies            | set of policies to apply on task completion. As of now only retry policy is supported. | policy       | None         | no        |
 
 **Note:** If a task is marked as disabled (enabled=false), All the tasks depending on it should be explicitly marked as disabled otherwise the scheduler will throw a validation exception.
+
+**Workflow Task Properties**
+
+Workflow task properties can be set in 3 different ways in Kronos.
+
+1. Fixed properties - A fixed key/value pair where key is a string and value can be any fixed value.
+2. Workflow properties - A workflow task can refer to properties defined at a workflow level. The properties defined at workflow level can be referred as ${workflow.param_name} where param_name is the property key defined at the workflow level. 
+3. Properties from dependee task - A task can also refer to output variable of its dependee task or any of the task in its dependee hierarchy. For e.g. If task C depends on B and B depends on A. Task C can refer to property of A via ${A.keyName} or B via ${B.keyName}, where keyName is the output of task A or B.
+
+
+**Workflow Task Policy**
+
+As of now Kronos supports only retry policies at a task level which is applied on failure. A task will be retried on failure independent of the failure reason.
+
+**retry**
+
+| KEY                  | DESCRIPTION                                                                           | TYPE         | DEFAULT      | MANDATORY |
+|----------------------|---------------------------------------------------------------------------------------|--------------|--------------|-----------|
+| type                 | type of policy (should be retry)                                                      | enum         | None         | yes       |
+| maxRetryCount        | number of times to retry the task on failure                                          | int          | 1            | no        |
 
 **Step 2:** Create a trigger for the workflow
 
@@ -44,6 +66,7 @@ A [workflow trigger](../blob/master/common/src/main/java/com/cognitree/kronos/mo
 | schedule         | defines the schedule (can be a cron/ simple/ fixed/ daily or calendar type)           | schedule     | None         | yes       |
 | endAt            | time in millis to stop the scheduling of workflow                                     | long         | None         | no        |
 | enabled          | enable/ disable a trigger, disabled trigger won’t schedule workflow for execution     | boolean      | true         | no        |
+| properties       | properties to be overridden defined at a workflow level before execution              | map          | None         | no        |
 
 **Schedule**
 
