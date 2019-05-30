@@ -23,6 +23,7 @@ POST /kronos/namespaces
 * Create workflow
 
 POST /kronos/workflows
+
 HEADERS namespace=cognitree
 
 ```
@@ -45,11 +46,12 @@ HEADERS namespace=cognitree
 }
 ```
 
-We have created a workflow with name `TestWorkflow`. The workflow contains only 1 task namely `TaskOne` which is of type `shellCommand`. The task of type `shellCommand` is configured to be handled by [ShellCommandHandler](../tree/master/extensions/shell-handler/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) in `executor.yaml`. Available properties to configure for ShellCommandHandler is detailed out [here](../tree/master/extensions/shell-handler).
+We have created a workflow with the name `TestWorkflow`. The workflow contains only 1 task namely `TaskOne` which is of type `shellCommand`. The task of type `shellCommand` is configured to be handled by [ShellCommandHandler](../tree/master/extensions/shell-handler/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) in `executor.yaml`. Available properties to configure for ShellCommandHandler is detailed out [here](../tree/master/extensions/shell-handler).
 
 * Attach a workflow trigger to schedule the workflow every 5 min
 
 POST /kronos/workflows/TestWorkflow/triggers
+
 HEADERS namespace=cognitree
 
 ```
@@ -63,13 +65,14 @@ HEADERS namespace=cognitree
 }
 ```
 
-Here, we have attached a trigger with name `TestWorkflowTrigger` for workflow `TestWorkflow` and is scheduled every 5 mins.
+Here, we have attached a trigger with the name `TestWorkflowTrigger` for workflow `TestWorkflow` and is scheduled every 5 mins.
 
 * Wait for the workflow to be triggered. The workflow will be triggered every 5 min. The next trigger time can be viewed by using the [cronmaker](http://www.cronmaker.com) utility.
 
-* On trigger Kronos creates an job (instance of workflow) and schedules it for execution. A unique id is assigned to each job which can be used to query back the status.
+* On trigger Kronos creates a job (instance of the workflow) and schedules it for execution. A unique id is assigned to each job which can be used to query back the status.
 
 GET /kronos/workflows/TestWorkflow/jobs
+
 HEADERS namespace=cognitree
 
 Response:
@@ -86,11 +89,12 @@ Response:
 ]
 ```
 
-The response is a list of all the jobs scheduled/executed in a descending order of `createdAt` field.
+The response is a list of all the jobs scheduled/executed in descending order of `createdAt` field.
 
-* Copy the unique id from the above response and execute to get the complete status of job along with tasks status executed by the job.
+* Copy the unique id from the above response and execute to get the complete status of the job along with tasks status executed by the job.
 
 GET /kronos/workflows/TestWorkflow/jobs/12cd27a7-9215-4ed9-ab3c-4dadd0857e75
+
 HEADERS namespace=cognitree
 
 Response:
@@ -131,6 +135,7 @@ Response:
 * Update existing workflow `TestWorkflow` to define tasks with dependency.
 
 PUT /kronos/workflows/TestWorkflow
+
 HEADERS namespace=cognitree
 
 ```
@@ -176,7 +181,7 @@ HEADERS namespace=cognitree
 }
 ```
 
-Here, we update `TestWorkflow` with two more tasks namely `TaskTwo` and `TaskThree`. Also, there is a dependency added between `TaskTwo` and `TaskThree` where `TaskThree` dependsOn `TaskTwo`.
+Here, we update `TestWorkflow` with two more tasks namely `TaskTwo` and `TaskThree`. Also, there is a dependency added between `TaskTwo` and `TaskThree` where `TaskThree` depends on `TaskTwo`.
 
 `TaskThree` will be scheduled for execution only if `TaskTwo` is scheduled and executed successfully.
 
