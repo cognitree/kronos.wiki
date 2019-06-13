@@ -3,14 +3,14 @@ Kronos enables custom implementations of its pluggable components. There are few
 ## Out of the box extensions
 
 * Task Handler
-    - [Shell Command Handler](../tree/master/extensions/shell-handler)
-    - [Spark Handler](../tree/master/extensions/spark-handler)
+    - [Shell Command Handler](https://github.com/cognitree/kronos-extensions/tree/master/shell-handler)
+    - [Spark Handler](https://github.com/cognitree/kronos-extensions/tree/master/spark-handler)
 * Queue
-    - [Kafka Queue](../tree/master/extensions/kafka-queue)
+    - [Kafka Queue](https://github.com/cognitree/kronos-extensions/tree/master/kafka-queue)
 * Store
-    - [Standard JDBC store](../tree/master/extensions/jdbc-store)
-    - [Embedded HSQL store](../tree/master/extensions/embedded-hsql-store)
-    - [Mongo Store](../tree/master/extensions/mongo-store)
+    - [Standard JDBC store](https://github.com/cognitree/kronos-extensions/tree/master/jdbc-store)
+    - [Embedded HSQL store](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store)
+    - [Mongo Store](https://github.com/cognitree/kronos-extensions/tree/master/mongo-store)
 
 ## Building a custom extension
 
