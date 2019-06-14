@@ -14,7 +14,7 @@
       * [Queue Configuration](configuration#queue-configuration)
    * [Creating Workflow](creating-workflow)
 * [Extensions](extensions)
-   * [Pre built extensions](extensions#out-of-the-box-extensions)
+   * [Out of the box extensions](extensions#out-of-the-box-extensions)
    * [Building custom extensions](extensions#building-a-custom-extension)
       * [Task Handler](extensions#task-handler)
       * [Queue](extensions#queue)

@@ -13,9 +13,10 @@ The distribution of Kronos contains the following directories :
 
 | FOLDER    | DESCRIPTION                                                       |
 |-----------|-------------------------------------------------------------------|
-| sbin      | scripts to start/ stop Kronos web application                      |
+| sbin      | scripts to start/ stop Kronos web application                     |
 | conf      | configuration files for Kronos web application                    |
-| lib       | jars dependencies for Kronos and Kronos extensions                |
+| lib       | jars dependencies for Kronos                                      |
+| ext       | jars dependencies for Kronos extensions                           |
 | webapp    | the web files for Kronos web server                               |
 
 In the `conf` directory there will be these files:
@@ -25,7 +26,7 @@ In the `conf` directory there will be these files:
 * queue.yaml - Used to configure the messaging queue used by scheduler and executor. ([Read more](configuration#queue-configuration))
 * log4j.properties - Used to configure log4j for logging.
 
-The following properties in `env.sh` located under `sbin` directory is used to configure Kronos web server.
+To configure Kronos web server set the following env variables, the default values are
 ```
 export HOST="localhost"
 export PORT=8080
@@ -52,7 +53,10 @@ $ ./sbin/kronos.sh stop
 
 This concludes setting up standalone Kronos web application which uses an in-memory queue to exchange messages and RAM store to keep its state. This is a lightweight setup which keeps all its data in RAM and thus won't be able to retain its state on restart.
 
-Kronos allows you to plug in a store to persist its state and restore the same on restart. As a reference, we have added a store plugin which uses  [embedded HSQL DB](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store) to persist state on disk. The HSQL DB store extension jar is already available under `lib` as part of Kronos distribution. Update the Kronos scheduler configuration to use embedded HSQL store to maintain its state.
+Kronos allows you to plug in a store to persist its state and restore the same on restart. As a reference, we have added a store plugin which uses  [embedded HSQL DB](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store) to persist state on disk. 
+
+
+The HSQL DB store extension is available as part of extensions release distribution. Download all the available Kronos extensions from [extensions release page](https://github.com/cognitree/kronos-extensions/releases) and extract all the jars to the `ext` folder. Update the Kronos scheduler configuration to use embedded HSQL store to maintain its state across restarts.
 
 Update the `scheduler.yaml` available under `conf` dir
 

@@ -128,12 +128,9 @@ Available values for `repeatIntervalUnit` are: MILLISECOND, SECOND, MINUTE, HOUR
 | repeatCount          | the number of time the trigger will repeat                                            | int          | -1              | no        |
 | startTimeOfDay       | set the trigger to begin firing each day at the given time                            | timeofday    |                 | no        |
 | endTimeOfDay         | set the trigger to end firing each day at the given time                              | timeofday    |                 | no        |
-| timezone             | the time zone for which the startTimeOfDay and endTimeOfDay will be resolved          | string       | None            | no        |
 | daysOfWeek           | set the trigger to fire on the given days of the week                                 | set<integer> | [1,2,3,4,5,6,7] | no        |
 
 `startTimeOfDay` is set to beginning of day (0:0:0) is not specified and `endTimeofDay` is set to end of the the day (23:59:59) if not specified by default.
-
-`timezone` should be either an abbreviation such as "PST", a full name such as "America/Los_Angeles", or a custom ID such as "GMT-8:00".
 
 `daysOfWeek` refer to set of days in a week where Sunday is 1 and Saturday is 7.
 

@@ -15,9 +15,10 @@ The distribution of Kronos contains the following directories :
 
 | FOLDER    | DESCRIPTION                                                       |
 |-----------|-------------------------------------------------------------------|
-| sbin      | scripts to start/ stop Kronos web application                      |
+| sbin      | scripts to start/ stop Kronos web application                     |
 | conf      | configuration files for Kronos web application                    |
-| lib       | jars dependencies for Kronos and Kronos extensions                |
+| lib       | jars dependencies for Kronos                                      |
+| ext       | jars dependencies for Kronos extensions                           |
 | webapp    | the web files for Kronos web server                               |
 
 In the `conf` directory there will be these files:
@@ -27,12 +28,16 @@ In the `conf` directory there will be these files:
 * queue.yaml - Used to configure the messaging queue used by scheduler and executor. ([Read more](configuration#queue-configuration))
 * log4j.properties - Used to configure log4j for logging.
 
-The following properties in `env.sh` located under `sbin` directory is used to configure Kronos web server.
+To configure Kronos web server set the following env variables, the default values are
 ```
 export HOST="localhost"
 export PORT=8080
 export HEAP_OPTS="-Xmx128m -Xms128m"
 ```
+
+* Configure Kronos extensions
+
+The Kafka queue and Embedded HSQL Store extension is not distributed as part of the Kronos and needs to be downloaded and configure separately. Download all the available kronos-extension from [extensions release page](https://github.com/cognitree/kronos-extensions/releases) and extract all the jars to the `ext` folder.
 
 * Configure Kafka as message queue to enable distributed mode. Update the queue.yaml file located under conf dir.
 
@@ -59,7 +64,7 @@ taskStatusQueue: taskstatus
 
 Update the `bootstrap.servers` field in `kafkaProducerConfig` and `kafkaConsumerConfig` to point to a running Kafka broker. Any property passed in `kafkaConsumerConfig` or `kafkaProducerConfig` section is passed as it is while creating Consumer and Producer in Kafka.
 
-**Note:** Kafka queue extension is part of the release distribution. If setting up manually add the extension to the classpath for it to work.
+**Note:** Kafka queue extension is not part of the release distribution and needs to be set up manually by downloading the extensions to `ext` folder.
 
 * Start the Kronos scheduler.
 
