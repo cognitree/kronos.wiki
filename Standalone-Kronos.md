@@ -52,7 +52,7 @@ $ ./sbin/kronos.sh stop
 
 This concludes setting up standalone Kronos web application which uses an in-memory queue to exchange messages and RAM store to keep its state. This is a lightweight setup which keeps all its data in RAM and thus won't be able to retain its state on restart.
 
-Kronos allows you to plug in a store to persist its state and restore the same on restart. As a reference, we have added a store plugin which uses  [embedded HSQL DB](../tree/master/extensions/embedded-hsql-store) to persist state on disk. The HSQL DB store extension jar is already available under `lib` as part of Kronos distribution. Update the Kronos scheduler configuration to use embedded HSQL store to maintain its state.
+Kronos allows you to plug in a store to persist its state and restore the same on restart. As a reference, we have added a store plugin which uses  [embedded HSQL DB](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store) to persist state on disk. The HSQL DB store extension jar is already available under `lib` as part of Kronos distribution. Update the Kronos scheduler configuration to use embedded HSQL store to maintain its state.
 
 Update the `scheduler.yaml` available under `conf` dir
 
@@ -68,6 +68,6 @@ storeServiceConfig:
     #maxIdleConnection:
 ```
 
-The configuration is explained in detail [here](../tree/master/extensions/embedded-hsql-store/README.md).
+The configuration is explained in detail [here](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store/README.md).
 
 What next? Head on to [running the example guide](#running-the-example) to schedule a simple workflow executing shell command tasks.
