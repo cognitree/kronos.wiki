@@ -14,7 +14,39 @@ Kronos enables custom implementations of its pluggable components. There are few
 
 ## Building a custom extension
 
-The user needs to download the release package and add it to the development environment (IDE) during the custom implementation.
+Configure the project to include and scheduler and executor dependency to build a custom extension. Kronos jars are published to a custom repository and can be included in the maven project as:
+
+Add Cognitreee maven repository
+
+```
+    <repositories>
+        <repository>
+            <id>cognitree</id>
+            <name>Cognitree Maven Repository</name>
+            <url>https://github.com/cognitree/mvnrepo/raw/master/releases</url>
+        </repository>
+    </repositories>
+```
+
+Add Kronos dependency in the maven project
+
+```
+    <dependencies>
+        <dependency>
+            <groupId>com.cognitree.kronos</groupId>
+            <artifactId>scheduler</artifactId>
+            <version>2.2.4</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.cognitree.kronos</groupId>
+            <artifactId>executor</artifactId>
+            <version>2.2.4</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+```
+
 The following components are available for user implementation.
 
 ### Task Handler
