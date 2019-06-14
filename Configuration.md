@@ -23,7 +23,7 @@ storeServiceConfig:
     password: kronos123
 ```
 
-In the above sample, a [standard jdbc store](../tree/master/extensions/jdbc-store) is configured.
+In the above sample, a [standard jdbc store](https://github.com/cognitree/kronos-extensions/tree/master/jdbc-store) is configured.
 
 ### Email Notifications
 
@@ -64,7 +64,7 @@ taskHandlerConfig:
     maxParallelTasks: 4
 ```
 
-In the above sample, [Shell Command Handler](../tree/master/extensions/shell-handler) is configured to handle tasks of type `shellCommand`.
+In the above sample, [Shell Command Handler](https://github.com/cognitree/kronos/blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/) is configured to handle tasks of type `shellCommand`.
 
 ## Queue Configuration
 The queue is used by the scheduler and executor to exchange messages. A producer and a consumer for the queue is to be configured in `queue.yaml`. The user can provide a [custom implementation of queue](extensions#queue).
