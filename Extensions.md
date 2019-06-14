@@ -2,8 +2,8 @@ Kronos enables custom implementations of its pluggable components. There are few
 
 ## Out of the box extensions
 
-* Task Handler
-    - [Shell Command Handler](https://github.com/cognitree/kronos-extensions/tree/master/shell-handler)
+* Task Handler 
+    - [Shell Command Handler](https://github.com/cognitree/kronos/blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/)
     - [Spark Handler](https://github.com/cognitree/kronos-extensions/tree/master/spark-handler)
 * Queue
     - [Kafka Queue](https://github.com/cognitree/kronos-extensions/tree/master/kafka-queue)
