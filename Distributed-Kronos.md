@@ -18,7 +18,7 @@ The distribution of Kronos contains the following directories :
 | sbin      | scripts to start/ stop Kronos web application                     |
 | conf      | configuration files for Kronos web application                    |
 | lib       | jars dependencies for Kronos                                      |
-| ext       | jars dependencies for Kronos extensions                           |
+| lib/ext   | jars dependencies for Kronos extensions                           |
 | webapp    | the web files for Kronos web server                               |
 
 In the `conf` directory there will be these files:
@@ -37,7 +37,7 @@ export HEAP_OPTS="-Xmx128m -Xms128m"
 
 * Configure Kronos extensions
 
-The Kafka queue and Embedded HSQL Store extension is not distributed as part of the Kronos and needs to be downloaded and configure separately. Download all the available kronos-extension from [extensions release page](https://github.com/cognitree/kronos-extensions/releases) and extract all the jars to the `ext` folder.
+The Kafka queue and Embedded HSQL Store extension is not distributed as part of the Kronos and needs to be downloaded and configured separately. Download all the available Kronos extensions from [extensions release page](https://github.com/cognitree/kronos-extensions/releases) and extract all the jars to the `lib/ext` folder.
 
 * Configure Kafka as message queue to enable distributed mode. Update the queue.yaml file located under conf dir.
 
@@ -58,7 +58,7 @@ consumerConfig:
       key.deserializer : org.apache.kafka.common.serialization.StringDeserializer
       value.deserializer : org.apache.kafka.common.serialization.StringDeserializer
     pollTimeoutInMs: 5000
-  pollIntervalInMs: 5000
+pollIntervalInMs: 5000
 taskStatusQueue: taskstatus
 ```
 
