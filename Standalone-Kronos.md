@@ -16,7 +16,7 @@ The distribution of Kronos contains the following directories :
 | sbin      | scripts to start/ stop Kronos web application                     |
 | conf      | configuration files for Kronos web application                    |
 | lib       | jars dependencies for Kronos                                      |
-| ext       | jars dependencies for Kronos extensions                           |
+| lib/ext   | jars dependencies for Kronos extensions                           |
 | webapp    | the web files for Kronos web server                               |
 
 In the `conf` directory there will be these files:
@@ -26,7 +26,7 @@ In the `conf` directory there will be these files:
 * queue.yaml - Used to configure the messaging queue used by scheduler and executor. ([Read more](configuration#queue-configuration))
 * log4j.properties - Used to configure log4j for logging.
 
-To configure Kronos web server set the following env variables, the default values are
+To configure the Kronos web server set the following env variables, the default values are
 ```
 export HOST="localhost"
 export PORT=8080
