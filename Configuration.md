@@ -17,7 +17,7 @@ A store is configured in the `scheduler.yaml` file under `storeServiceConfig` se
 storeServiceConfig:
   storeServiceClass: com.cognitree.kronos.scheduler.store.jdbc.StdJDBCStoreService
   config:
-    connectionURL: jdbc:hsqldb:hsql://localhost/tmp/kronos
+    connectionUrl: jdbc:hsqldb:hsql://localhost/tmp/kronos
     driverClass: org.hsqldb.jdbcDriver
     username: kronos
     password: kronos123
