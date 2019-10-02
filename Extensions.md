@@ -67,4 +67,4 @@ Custom queue needs to implement two interfaces - [Producer.java](../blob/master/
 
 A store is used to persist the current state of Kronos.
 
-A custom store needs to extend [StoreService](../blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/StoreService) abstract class. To configure a custom store refer [link](configuration#store).
+A custom store needs to extend [StoreService](https://github.com/cognitree/kronos/blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/store/StoreService.java) abstract class. To configure a custom store refer [link](configuration#store).
