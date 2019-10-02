@@ -27,6 +27,7 @@ A [workflow task](../blob/master/common/src/main/java/com/cognitree/kronos/model
 | type                | type of task (used to identify the task handler for executing the task)                | string       | None         | yes       |
 | properties          | properties required by the task handler to execute the task                            | map          | None         | no        |
 | dependsOn           | list of tasks (name) current task depends on                                           | list<string> | None         | no        |
+|condition            | condition statement by default it is a javascript statement                            | string       | None         | no        |
 | maxExecutionTimeInMs| max allowed time for the task to finish execution in millisecond                       | long         | 86400        | no        |
 | enabled             | enable/ disable a task, disabled tasks won’t be picked for execution                   | boolean      | true         | no        |
 | policies            | set of policies to apply on task completion. As of now only retry policy is supported. | policy       | None         | no        |
@@ -40,6 +41,19 @@ Workflow task properties can be set in 3 different ways in Kronos.
 1. Fixed properties - A fixed key/value pair where key is a string and value can be any fixed value.
 2. Workflow properties - A workflow task can refer to properties defined at a workflow level. The properties defined at workflow level can be referred as ${workflow.param_name} where param_name is the property key defined at the workflow level. 
 3. Properties from dependee task - A task can also refer to output variable of its dependee task or any of the task in its dependee hierarchy. For e.g. If task C depends on B and B depends on A. Task C can refer to property of A via ${A.keyName} or B via ${B.keyName}, where keyName is the output of task A or B.
+
+**Workflow Task condition**
+
+Workflow task condition is similar to an if condition.
+For now this condition supports javascript.
+This condition can access the context variables of the dependent tasks.
+
+**example:**
+
+TaskB depends on TaskA.
+TaskA context variables are "Value = 20, name= "kronos"".
+
+Then condition in TaskB can be " context.get('TaskA.value'') == 20 && context.get('TaskA.name') == 'kronos' "
 
 
 **Workflow Task Policy**
