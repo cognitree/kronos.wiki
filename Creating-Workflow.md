@@ -5,7 +5,7 @@ Each task is defined as part of the workflow.  A workflow can then be scheduled 
 
 **Step 1:** Create workflow
 
-A [workflow](../blob/master/common/src/main/java/com/cognitree/kronos/model/Workflow.java) in Kronos is defined as:
+A [workflow](https://github.com/cognitree/kronos/blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/model/Workflow.java) in Kronos is defined as:
 
 | KEY              | DESCRIPTION                                                                           | TYPE                | DEFAULT      | MANDATORY |
 |------------------|---------------------------------------------------------------------------------------|---------------------|--------------|-----------|
