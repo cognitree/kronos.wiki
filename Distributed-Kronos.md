@@ -94,7 +94,7 @@ $ ./sbin/kronos.sh stop executor
 This concludes setting up Kronos web application in a distributed mode. The tasks scheduled by the scheduler will be picked by executor from the message queue. One can deploy multiple instances of the executor to distribute load across executors.
 This setup uses a RAM store which keeps all its data in RAM and thus won't be able to retain its state on restart.
 
-Kronos allows you to plug in a store to persist its state and restore the same on restart. As a reference, we have added a store plugin which uses  [embedded HSQL DB](../tree/master/extensions/embedded-hsql-store) to persist state on disk. The HSQL DB store extension jar is already available under `lib` as part of Kronos distribution. Update the Kronos scheduler configuration to use embedded HSQL store to maintain its state.
+Kronos allows you to plug in a store to persist its state and restore the same on restart. As a reference, we have added a store plugin which uses  [embedded HSQL DB](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store) to persist state on disk. The HSQL DB store extension jar is already available under `lib` as part of Kronos distribution. Update the Kronos scheduler configuration to use embedded HSQL store to maintain its state.
 
 Update the `scheduler.yaml` available under `conf` dir
 
