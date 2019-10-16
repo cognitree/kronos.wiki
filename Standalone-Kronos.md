@@ -74,4 +74,4 @@ storeServiceConfig:
 
 The configuration is explained in detail [here](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store/README.md).
 
-What next? Head on to [running the example guide](#running-the-example) to schedule a simple workflow executing shell command tasks.
+What next? Head on to [running the example guide](https://github.com/cognitree/kronos/wiki/running-the-example) to schedule a simple workflow executing shell command tasks.
