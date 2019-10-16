@@ -110,6 +110,6 @@ storeServiceConfig:
     #maxIdleConnection:
 ```
 
-The configuration is explained in detail [here](../tree/master/extensions/embedded-hsql-store/README.md).
+The configuration is explained in detail [here](https://github.com/cognitree/kronos-extensions/tree/master/embedded-hsql-store).
 
 What next? Head on to [running the example guide](running-the-example) to schedule a simple workflow executing shell command tasks.
