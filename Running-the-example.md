@@ -46,7 +46,7 @@ HEADERS namespace=cognitree
 }
 ```
 
-We have created a workflow with the name `TestWorkflow`. The workflow contains only 1 task namely `TaskOne` which is of type `shellCommand`. The task of type `shellCommand` is configured to be handled by [ShellCommandHandler](https://github.com/cognitree/kronos/blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) in `executor.yaml`. Available properties to configure for ShellCommandHandler is detailed out [here](../tree/master/extensions/shell-handler).
+We have created a workflow with the name `TestWorkflow`. The workflow contains only 1 task namely `TaskOne` which is of type `shellCommand`. The task of type `shellCommand` is configured to be handled by [ShellCommandHandler](https://github.com/cognitree/kronos/blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/ShellCommandHandler.java) in `executor.yaml`.
 
 * Attach a workflow trigger to schedule the workflow every 5 min
 
