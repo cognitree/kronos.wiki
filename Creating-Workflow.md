@@ -69,7 +69,7 @@ As of now Kronos supports only retry policies at a task level which is applied o
 
 **Step 2:** Create a trigger for the workflow
 
-A [workflow trigger](../blob/master/common/src/main/java/com/cognitree/kronos/model/WorkflowTrigger.java) in Kronos is defined as:
+A [workflow trigger](https://github.com/cognitree/kronos/blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/model/WorkflowTrigger.java) in Kronos is defined as:
 
 | KEY              | DESCRIPTION                                                                           | TYPE         | DEFAULT      | MANDATORY |
 |------------------|---------------------------------------------------------------------------------------|--------------|--------------|-----------|
