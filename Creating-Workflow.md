@@ -19,7 +19,7 @@ A [workflow](https://github.com/cognitree/kronos/blob/master/scheduler/src/main/
 
 **Note:** Email notifications will be sent only if mail service is configured while starting the scheduler. To configure mail service in scheduler check out [configuring email notifications guide](configuration#email-notifications).
 
-A [workflow task](../blob/master/common/src/main/java/com/cognitree/kronos/model/Workflow.java) in Kronos is defined as:
+A [workflow task](https://github.com/cognitree/kronos/blob/master/scheduler/src/main/java/com/cognitree/kronos/scheduler/model/Workflow.java) in Kronos is defined as:
 
 | KEY                 | DESCRIPTION                                                                            | TYPE         | DEFAULT      | MANDATORY |
 |---------------------|----------------------------------------------------------------------------------------|--------------|--------------|-----------|
