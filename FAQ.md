@@ -13,13 +13,15 @@ Refer [Setting up distributed Kronos](distributed-kronos) for example.
 * Kronos is only responsible for scheduling tasks defined in a workflow in a proper order to the executor. Executor takes care of executing the task by submitting it to proper handler.
 * Check the status of the job by calling the status API of Kronos and look for `statusMessage` to get more details.
 
-GET /kronos/workflows/${workflow_name}/jobs
-HEADERS namespace=${namespace_name}
+> GET /kronos/workflows/${workflow_name}/jobs
+
+> HEADERS namespace=${namespace_name}
 
 The response is a list of all the jobs scheduled/executed. Copy the unique id of the job from the above response and execute below command to get the complete status of the job along with the status of tasks executed by the job.
 
-GET /kronos/workflows/${workflow_name}/jobs/${job_id}
-HEADERS namespace=${namespace_name}
+> GET /kronos/workflows/${workflow_name}/jobs/${job_id}
+
+> HEADERS namespace=${namespace_name}
 
 The status API should provide enough details to debug the reason of failure. In case it doesn't help check the executor logs for more details.
 
