@@ -13,7 +13,7 @@ Kronos consists of three key components:
 ![](https://github.com/cognitree/kronos/blob/master/images/kronos.png)
 
 * **Scheduler**: fires up the task instances that are ready to run.
-* **Executor**: execute the tasks submitted by the scheduler.
+* **Executor**: execute the tasks scheduled by the scheduler.
 * **Messaging Queue**: communication channel between scheduler and executor.
 
 ## Getting Started

@@ -85,8 +85,16 @@ A producer for the queue is configured in the `queue.yaml` file under `consumerC
 | KEY              | DESCRIPTION                                                             | TYPE         | DEFAULT      | MANDATORY |
 |------------------|-------------------------------------------------------------------------|--------------|--------------|-----------|
 | consumerClass    | fully qualified class name of the Consumer implementation               | string       | None         | yes       |
-| pollIntervalInMs | time duration between successive poll to queue in millisecond           | long         | 1000         | no        |
 | config           | additional configuration required by the consumer during instantiation  | objectnode   | None         | no        |
+
+### Topic Configuration
+
+Kronos uses a set of topic for its internal communication between scheduler and the executor. These topic are configured in the `queue.yaml` file.
+
+| KEY                  | DESCRIPTION                                                             | TYPE         | DEFAULT      | MANDATORY |
+| taskStatusQueue      | topic name to use to exchange task status updates                       | string       | None         | yes       |
+| controlMessageQueue  | topic name to use to exchange control messages                          | string       | None         | yes       |
+| pollIntervalInMs     | time duration between successive poll to queue in millisecond           | long         | None         | yes       |
 
 ```
 # configure producer and consumer for the queue
@@ -94,9 +102,9 @@ producerConfig:
   producerClass: com.cognitree.kronos.queue.producer.InMemoryProducer
 consumerConfig:
   consumerClass: com.cognitree.kronos.queue.consumer.InMemoryConsumer
-  pollIntervalInMs: 100
-# topic to use to publish task status reported by executor and consumed by scheduler
 taskStatusQueue: taskstatus
+controlMessageQueue: controlmessages
+pollIntervalInMs: 5000
 ```
 
 In the above sample, an in-memory queue is configured.

@@ -51,11 +51,11 @@ The following components are available for user implementation.
 
 ### Task Handler
 
-A handler is used to execute the submitted task. At runtime, a singleton instance of a handler is created per executor and is used to execute the submitted tasks.
+A handler is used to execute the scheduled task. At runtime, every task gets its own instance of a handler and is used to execute the task.
 
 A custom handler needs to implement the [TaskHandler](../blob/master/executor/src/main/java/com/cognitree/kronos/executor/handlers/TaskHandler.java) interface. To configure the handler refer [link](configuration#task-handler).
 
-**Note:** A handler instance is created only once and then used to execute the submitted tasks. While writing a custom handler user needs to assure that the handler is not maintaining any state. If required, handlers need to take care of distinguishing state across these submitted tasks.
+**Note:** A handler instance is created per task and is used to execute the task. While writing a custom handler user needs to assure that the handler maintains the necessary state to abort the task when framework calls the `abort()` method. Although implementing `abort()` is not mandatory, it is advisable to implement it if the task is a long running task and you want to provide control to abort the task at runtime.
 
 ### Queue
 

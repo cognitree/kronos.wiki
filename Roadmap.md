@@ -1,4 +1,4 @@
-### Features in 2.2.4
+### Features in 3.0.0
 
 * Schedule CRON based workflow
 * Extensible task handler framework
@@ -12,11 +12,11 @@
 * Ability to pass parameters at a workflow level to be used by a workflow task
 * Ability to override workflow parameter at a trigger level
 * CORS support to allow all Origins
+* Ability to kill/ abort a running task/ workflow
 
 ### Upcoming Features
 
 * Dashboard to view workflow execution flow
-* Ability to kill a running workflow
 * Separate log files per workflow (and task)
 * Authentication and Authorization of resources - Create user flow and assign permission
 * Auditing user actions
